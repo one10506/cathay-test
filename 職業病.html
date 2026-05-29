@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>職業病認定參考指引互動儀表板</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Custom scrollbar for modern premium look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- TOP HEADER -->
+    <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-xl border-b border-indigo-900/40 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-indigo-500/20 rounded-xl border border-indigo-400/30 shadow-inner">
+                    <!-- Shield Icon -->
+                    <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-2xl font-black tracking-wider bg-gradient-to-r from-white via-slate-100 to-indigo-200 bg-clip-text text-transparent">職業病認定參考指引</h1>
+                    <p class="text-xs text-indigo-300 font-medium tracking-wide mt-0.5">國家職業安全衛生指引 · 智慧評估決策科學系統</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-800/60 px-4 py-2 rounded-lg border border-slate-700/50">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="text-xs text-slate-300 font-semibold">智慧診斷法規基準整合版 (2026)</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN APP WRAPPER -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
+        
+        <!-- MAIN TABS NAVIGATION -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-8 bg-slate-200/60 p-1.5 rounded-xl border border-slate-300/40">
+            <button onclick="switchTab('tab-overview')" id="btn-tab-overview" class="tab-btn active-tab flex items-center justify-center gap-2 py-3 px-3 rounded-lg text-sm font-bold transition-all duration-300 shadow bg-white text-indigo-950">
+                <!-- Dashboard Icon -->
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z"></path></svg>
+                綜合決策中心
+            </button>
+            <button onclick="switchTab('tab-mental')" id="btn-tab-mental" class="tab-btn flex items-center justify-center gap-2 py-3 px-3 rounded-lg text-sm font-bold text-slate-600 hover:text-indigo-950 transition-all duration-300">
+                <!-- Brain Icon -->
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                工作心理壓力
+            </button>
+            <button onclick="switchTab('tab-lumbar')" id="btn-tab-lumbar" class="tab-btn flex items-center justify-center gap-2 py-3 px-3 rounded-lg text-sm font-bold text-slate-600 hover:text-indigo-950 transition-all duration-300">
+                <!-- Spine/Bone Icon -->
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                腰椎椎間盤突出
+            </button>
+            <button onclick="switchTab('tab-cardio')" id="btn-tab-cardio" class="tab-btn flex items-center justify-center gap-2 py-3 px-3 rounded-lg text-sm font-bold text-slate-600 hover:text-indigo-950 transition-all duration-300">
+                <!-- Heart Icon -->
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                腦心血管疾病
+            </button>
+        </div>
+
+        <!-- TAB CONTENT: OVERVIEW -->
+        <div id="tab-overview" class="tab-content block space-y-8 animate-fadeIn">
+            
+            <!-- Statistics Banner -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Stat Card 1 -->
+                <div class="bg-gradient-to-br from-indigo-950 to-slate-900 rounded-2xl p-6 text-white border border-indigo-950/50 shadow-lg relative overflow-hidden group">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-indigo-500/10 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold tracking-widest text-indigo-400 uppercase">工作心理歸因</span>
+                        <span class="bg-indigo-500/20 text-indigo-300 text-[10px] px-2 py-1 rounded-full font-bold border border-indigo-400/20">芬蘭醫學研究</span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-4xl font-extrabold tracking-tight">11.3%</span>
+                        <span class="text-slate-300 text-sm">憂鬱症死亡歸因於工作</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-4 leading-relaxed">世界衛生組織指出全球約2.8億人罹患憂鬱症。本指引提供 37 項具體壓力事件與加班聯動計算模型，落實臨床心理解離鑑定。</p>
+                </div>
+
+                <!-- Stat Card 2 -->
+                <div class="bg-gradient-to-br from-slate-900 to-indigo-950 rounded-2xl p-6 text-white border border-indigo-950/50 shadow-lg relative overflow-hidden group">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-blue-500/10 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold tracking-widest text-sky-400 uppercase">重物暴露高危族群</span>
+                        <span class="bg-sky-500/20 text-sky-300 text-[10px] px-2 py-1 rounded-full font-bold border border-sky-400/20">脊椎人因負荷</span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-4xl font-extrabold tracking-tight">3.2<span class="text-xl font-bold"> kN</span></span>
+                        <span class="text-slate-300 text-sm">L5/S1 男性椎節受力限值</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-4 leading-relaxed">整合德國 EPILIFT 研究所設計之累積負荷 MDD 公式，男女分別設定 $3,500\text{ Nh}$ 至 $5,500\text{ Nh}$ 的每日限界量，提升人因安全防範。</p>
+                </div>
+
+                <!-- Stat Card 3 -->
+                <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-950 rounded-2xl p-6 text-white border border-indigo-950/50 shadow-lg relative overflow-hidden group">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-pink-500/10 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold tracking-widest text-pink-400 uppercase">過勞與循環系統</span>
+                        <span class="bg-pink-500/20 text-pink-300 text-[10px] px-2 py-1 rounded-full font-bold border border-pink-400/20">ILO 國際基準</span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-4xl font-extrabold tracking-tight">23%</span>
+                        <span class="text-slate-300 text-sm">循環系統疾病職業原因貢獻</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-4 leading-relaxed">ILO、丹麥、歐盟等共同研究。我國指引特化「異常事件」、「短期疲勞」、「長期累積疲勞」（發病前半年加班超過45/80/100小時）核心模型。</p>
+                </div>
+            </div>
+
+            <!-- Detailed Grid Guides Summary -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                    <span class="w-3 h-6 bg-indigo-600 rounded-full"></span>
+                    核心法規指引架構與醫學鑑定程序
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Column 1 -->
+                    <div class="space-y-4">
+                        <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100 flex items-start gap-3">
+                            <div class="p-2 bg-indigo-500 text-white rounded-lg font-bold text-sm">01</div>
+                            <div>
+                                <h4 class="font-bold text-indigo-950 text-sm">工作心理壓力與精神疾病</h4>
+                                <p class="text-xs text-slate-500 mt-1">追蹤治療6個月且至少6次門診，鎖定 ICD-10 F2~F9 診斷。排除一年內無症狀歷史再發病，採納「特別事件（直判強）」或37個具體事件（分強度 I, II, III）累加判定法。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Column 2 -->
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 flex items-start gap-3">
+                            <div class="p-2 bg-blue-500 text-white rounded-lg font-bold text-sm">02</div>
+                            <div>
+                                <h4 class="font-bold text-blue-950 text-sm">腰椎椎間盤突出 (HIVD)</h4>
+                                <p class="text-xs text-slate-500 mt-1">必須兼具「急性下肢痛麻」、「SLRT陽性(30-70度)或NCV/EMG異常」與「MRI/CT影像確診突出(Bulging不算)」。加上10年或特准5年（高強度姿勢扭曲）年資暴露。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 3 -->
+                    <div class="space-y-4">
+                        <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 flex items-start gap-3">
+                            <div class="p-2 bg-pink-500 text-white rounded-lg font-bold text-sm">03</div>
+                            <div>
+                                <h4 class="font-bold text-pink-950 text-sm">腦心血管過勞促發</h4>
+                                <p class="text-xs text-slate-500 mt-1">針對腦出血、心肌梗塞、主動脈剝離等11類目標疾病。建構「發病前24小時突發事件（異常）」、「發病前1週突發重勞（短期）」與「發病前1~6個月疲勞累積」三維超時分析。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-50 -mx-6 -mb-6 p-6 rounded-b-3xl">
+                    <p class="text-xs text-slate-500 text-center sm:text-left leading-relaxed">
+                        💡 本決策工具依據<strong>勞動部職業安全衛生署</strong>最新修正指引研發。請選擇上方分頁開始進行單案精準鑑定。
+                    </p>
+                    <button onclick="switchTab('tab-mental')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2.5 px-5 rounded-lg shadow-md transition-all duration-300">
+                        開始個案診斷鑑定 →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT: MENTAL HEALTH -->
+        <div id="tab-mental" class="tab-content hidden space-y-8 animate-fadeIn">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Evaluation Form Panel -->
+                <div class="lg:col-span-2 space-y-8">
+                    
+                    <!-- Form Header -->
+                    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                        <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
+                            <span class="w-2 h-7 bg-indigo-500 rounded-full"></span>
+                            <h3 class="text-lg sm:text-xl font-bold text-indigo-950">個案工作心理壓力評估表</h3>
+                        </div>
+
+                        <!-- Step 1: Diagnosis Check -->
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                <span class="bg-indigo-100 text-indigo-700 w-5 h-5 rounded-full flex items-center justify-center text-xs">1</span>
+                                醫學基本診斷與就醫史檢驗
+                            </h4>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" id="m-diag-icd" class="mt-1 w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500" checked>
+                                    <span class="text-xs text-slate-600 leading-relaxed">
+                                        確診為 <strong>ICD-10 F2至F9</strong> 中任一精神疾病（以 F2-F4 分裂、情感、焦慮、創傷等為主）。
+                                    </span>
+                                </label>
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" id="m-diag-6m" class="mt-1 w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500" checked>
+                                    <span class="text-xs text-slate-600 leading-relaxed">
+                                        由精神科醫師追蹤治療 <strong>6 個月</strong> 且至少有 <strong>6 次門診</strong> 以上紀錄，並出具診斷證明。（若為再發病案，須一年以上無症狀經治療再發病者）。
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Overtime Hours Input -->
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                    <span class="bg-indigo-100 text-indigo-700 w-5 h-5 rounded-full flex items-center justify-center text-xs">2</span>
+                                    發病前加班狀況 (超出40小時/週時數)
+                                </h4>
+                                <span id="m-ot-val" class="text-sm font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded">0 小時</span>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                                <p class="text-[11px] text-slate-400">發病前1個月內超時時數（與強度直接聯動。達160小時以上直接歸為特別事件「強」）：</p>
+                                <input type="range" id="m-ot-hours" min="0" max="200" value="45" oninput="updateMentalOT(this.value)" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                                <div class="flex justify-between text-[10px] text-slate-400">
+                                    <span>0 小時</span>
+                                    <span>45 小時 (臨界點)</span>
+                                    <span>100 小時 (高疲勞)</span>
+                                    <span>160 小時 (極度強)</span>
+                                    <span>200 小時</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Special Events (Directly Strong) -->
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                <span class="bg-indigo-100 text-indigo-700 w-5 h-5 rounded-full flex items-center justify-center text-xs">3</span>
+                                業務特異事件（勾選符合之特別事件 -> 直接判定為「強」）
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <label class="p-3 bg-red-50 hover:bg-red-100/70 border border-red-200 rounded-xl flex items-start gap-3 cursor-pointer transition-colors duration-200">
+                                    <input type="checkbox" id="m-se-life" onchange="calcMentalStress()" class="mt-1 w-4 h-4 text-red-600 border-slate-300 rounded focus:ring-red-500">
+                                    <span class="text-xs text-red-950 font-medium">攸關生死、伴隨極度痛苦或遺存永久無法勞動失能之職災疾病/受傷</span>
+                                </label>
+                                <label class="p-3 bg-red-50 hover:bg-red-100/70 border border-red-200 rounded-xl flex items-start gap-3 cursor-pointer transition-colors duration-200">
+                                    <input type="checkbox" id="m-se-death" onchange="calcMentalStress()" class="mt-1 w-4 h-4 text-red-600 border-slate-300 rounded focus:ring-red-500">
+                                    <span class="text-xs text-red-950 font-medium">業務相關且可歸責於己，使他人死亡或受攸關生死之重傷（非故意）</span>
+                                </label>
+                                <label class="p-3 bg-red-50 hover:bg-red-100/70 border border-red-200 rounded-xl flex items-start gap-3 cursor-pointer transition-colors duration-200">
+                                    <input type="checkbox" id="m-se-harass" onchange="calcMentalStress()" class="mt-1 w-4 h-4 text-red-600 border-slate-300 rounded focus:ring-red-500">
+                                    <span class="text-xs text-red-950 font-medium">曾受到強暴或壓抑本人意志之猥褻行為等嚴重性騷擾</span>
+                                </label>
+                                <label class="p-3 bg-red-50 hover:bg-red-100/70 border border-red-200 rounded-xl flex items-start gap-3 cursor-pointer transition-colors duration-200">
+                                    <input type="checkbox" id="m-se-overwork" onchange="calcMentalStress()" class="mt-1 w-4 h-4 text-red-600 border-slate-300 rounded focus:ring-red-500">
+                                    <span class="text-xs text-red-950 font-medium">發病前1個月內超時超160小時，或3週超120小時極度勞動</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Specific Events -->
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                <span class="bg-indigo-100 text-indigo-700 w-5 h-5 rounded-full flex items-center justify-center text-xs">4</span>
+                                具體暴露事件交叉比對 (Table 1 例示事件)
+                            </h4>
+                            
+                            <div class="space-y-2 max-h-[300px] overflow-y-auto pr-2 border border-slate-200 rounded-xl p-4 bg-slate-50/50">
+                                <!-- Group: Accidents & Failures -->
+                                <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">① 經歷事故、災害或重大失誤</div>
+                                <label class="flex items-start gap-2 py-1.5 cursor-pointer hover:bg-slate-100/80 px-2 rounded transition-colors">
+                                    <input type="checkbox" data-intensity="3" value="造成會對公司經營產生影響之重大疏失" class="m-event mt-1" onchange="calcMentalStress()">
+                                    <span class="text-xs text-slate-700 font-medium">重大工作疏失（如倒閉風險、嚴重傷害公司信用）且需事後應對 <span class="text-red-600 font-bold">(III)</span></span>
+                                </label>
+                                <label class="flex items-start gap-2 py-1.5 cursor-pointer hover:bg-slate-100/80 px-2 rounded transition-colors">
+                                    <input type="checkbox" data-intensity="2" value="被要求負擔公司重大事件/事故之監督責任" class="m-event mt-1" onchange="calcMentalStress()">
+                                    <span class="text-xs text-slate-700 font-medium">要求負起非本人直接引起之公司重大事故/事件之監督責任且事後耗龐大勞力 <span class="text-amber-600 font-bold">(II)</span></span>
+                                </label>
+                                <label class="flex items-start gap-2 py-1.5 cursor-pointer hover:bg-slate-100/80 px-2 rounded transition-colors">
+                                    <input type="checkbox" data-intensity="3" value="與業務相關被強命令重大違法行為" class="m-event mt-1" onchange="calcMentalStress()">
+                                    <span class="text-xs text-slate-700 font-medium">被強求做業務重大違法行為（例如固執命令做了數次） <span class="text-red-600 font-bold">(III)</span></span>
+                                </label>
+                                
+                                <!-- Group: Work load changes -->
+                                <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mt-4 mb-2">② 工作量與質的大變化</div>
+                                <label class="flex items-start gap-2 py-1.5 cursor-pointer hover:bg-slate-100/80 px-2 rounded transition-colors">
+                                    <input type="checkbox" data-intensity="2" value="工作量顯著增加或工作性質劇烈變動" class="m-event mt-1" onchange="calcMentalStress()">
+                                    <span class="text-xs text-slate-700 font-medium">使工作內容/量大變化（如月加班增加約20小時、或變更不熟業務被迫高度緊張） <span class="text-amber-600 font-bold">(II)</span></span>
+                                </label>
+                                <label class="flex items-start gap-2 py-1.5 cursor-pointer hover:bg-slate-100/80 px-2 rounded transition-colors">
+                                    <input type="checkbox" data-intensity="2" value="平均1個月加班80小時以上且無其他評估" class="m-event mt-1" onchange="calcMentalStress()">
+                                    <span class="text-xs text-slate-700 font-medium">平均1個月加班80小時以上且非因工作大變化起因 <span class="text-amber-600 font-bold">(II)</span></span>
+                                </label>
+                                <label class="flex items-start gap-2 py-1.5 cursor-pointer hover:bg-slate-100/80 px-2 rounded transition-colors">
+                                    <input type="checkbox" data-intensity="2" value="從事連續2週(12日)以上的高強度職務" class="m-event mt-1" onchange="calcMentalStress()">
+                                    <span class="text-xs text-slate-700 font-medium">從事職務連續2週以上，且平日夜間密集加班 (待命時間長除外) <span class="text-amber-600 font-bold">(II)</span></span>
+                                </label>
+                                
+                                <!-- Group: Role/Power Harassment -->
+                                <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mt-4 mb-2">③ 角色變化、職權騷擾、人際糾紛</div>
+                                <label class="flex items-start gap-2 py-1.5 cursor-pointer hover:bg-slate-100/80 px-2 rounded transition-colors">
+                                    <input type="checkbox" data-intensity="3" value="儘管無離職意願卻被固執地逼迫離職" class="m-event mt-1" onchange="calcMentalStress()">
+                                    <span class="text-xs text-slate-700 font-medium">被無理要求離職（如固執要求離職或恐嚇逼退、無故突發解雇通知） <span class="text-red-600 font-bold">(III)</span></span>
+                                </label>
+                                <label class="flex items-start gap-2 py-1.5 cursor-pointer hover:bg-slate-100/80 px-2 rounded transition-colors">
+                                    <input type="checkbox" data-intensity="3" value="受到來自上司等反覆持續之精神/身體職權騷擾" class="m-event mt-1" onchange="calcMentalStress()">
+                                    <span class="text-xs text-slate-700 font-medium">受到上司嚴重職權騷擾 (Power Harassment，反覆否定人格或肉體痛擊) <span class="text-red-600 font-bold">(III)</span></span>
+                                </label>
+                                <label class="flex items-start gap-2 py-1.5 cursor-pointer hover:bg-slate-100/80 px-2 rounded transition-colors">
+                                    <input type="checkbox" data-intensity="3" value="受到同事嚴重霸凌、暴力或刻意人身攻擊" class="m-event mt-1" onchange="calcMentalStress()">
+                                    <span class="text-xs text-slate-700 font-medium">受到同事嚴重暴力、霸凌或刻意騷擾且反映後公司未予處理改善 <span class="text-red-600 font-bold">(III)</span></span>
+                                </label>
+                                <label class="flex items-start gap-2 py-1.5 cursor-pointer hover:bg-slate-100/80 px-2 rounded transition-colors">
+                                    <input type="checkbox" data-intensity="3" value="在職場受到嚴重差別待遇、孤立與人格排擠" class="m-event mt-1" onchange="calcMentalStress()">
+                                    <span class="text-xs text-slate-700 font-medium">非正職員工等差別待遇（排擠、疏遠且否定人格，並長期持續） <span class="text-red-600 font-bold">(III)</span></span>
+                                </label>
+                                <label class="flex items-start gap-2 py-1.5 cursor-pointer hover:bg-slate-100/80 px-2 rounded transition-colors">
+                                    <input type="checkbox" data-intensity="3" value="遭受持續觸碰胸臀或言語人格否定等性騷擾" class="m-event mt-1" onchange="calcMentalStress()">
+                                    <span class="text-xs text-slate-700 font-medium">遭受性騷擾（觸碰身體或帶有人格否定之性暗示言語持續發生，且求救後無善意應對） <span class="text-red-600 font-bold">(III)</span></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Confounding Factors -->
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                <span class="bg-indigo-100 text-indigo-700 w-5 h-5 rounded-full flex items-center justify-center text-xs">5</span>
+                                業務外心理壓力與個人因素 (排除性檢驗)
+                            </h4>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <label class="flex items-start gap-2.5 cursor-pointer">
+                                    <input type="checkbox" id="m-ex-nonwork" onchange="calcMentalStress()" class="mt-1 w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+                                    <span class="text-xs text-slate-600 leading-normal">
+                                        發病前1年內，<strong>有重大業務外心理事件</strong>（如離婚、至親重病/死亡、負債破產等）。
+                                    </span>
+                                </label>
+                                <label class="flex items-start gap-2.5 cursor-pointer">
+                                    <input type="checkbox" id="m-ex-history" onchange="calcMentalStress()" class="mt-1 w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+                                    <span class="text-xs text-slate-600 leading-normal">
+                                        個人有<strong>明顯家族精神病史、重度成癮物質濫用或慢性長期宿疾歷史</strong>。
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Decision Diagnostic Outcome -->
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white border border-indigo-950/50 shadow-xl space-y-6 sticky top-24">
+                        <div class="border-b border-indigo-900/40 pb-4">
+                            <h3 class="text-base font-bold text-indigo-400 tracking-wider uppercase">心理解離判定結果</h3>
+                            <p class="text-[10px] text-slate-400">依勞安法行政指導基準即時分析</p>
+                        </div>
+
+                        <!-- Metric Gauge -->
+                        <div class="flex flex-col items-center justify-center py-4 bg-slate-900/40 rounded-2xl border border-indigo-900/20">
+                            <span class="text-xs text-slate-400 font-bold mb-1">評估強度等級</span>
+                            <span id="m-decision-level" class="text-4xl font-black text-slate-300">弱</span>
+                            <span id="m-decision-desc" class="text-[10px] text-slate-400 mt-2 text-center px-4 leading-relaxed">日常生活中常見，一般只能認定弱壓力</span>
+                        </div>
+
+                        <!-- Analysis Breakdown -->
+                        <div class="space-y-3.5 text-xs text-slate-300">
+                            <div class="flex justify-between">
+                                <span>診斷與就醫史：</span>
+                                <span id="m-check-diag" class="font-bold text-red-400">未齊全</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>超時勞動加乘：</span>
+                                <span id="m-check-ot" class="font-bold text-slate-400">無影響</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>特別事件直判：</span>
+                                <span id="m-check-se" class="font-bold text-slate-400">無勾選</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>特定事件累加：</span>
+                                <span id="m-check-events" class="font-bold text-slate-400">0 項</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>排除性外在因子：</span>
+                                <span id="m-check-exclude" class="font-bold text-emerald-400">無排除疑慮</span>
+                            </div>
+                        </div>
+
+                        <!-- Verdict Card -->
+                        <div id="m-verdict-box" class="p-4 rounded-xl text-center font-bold text-sm bg-slate-800 border border-slate-700 text-slate-300">
+                            尚未完成評估
+                        </div>
+
+                        <!-- Export Report Button -->
+                        <button onclick="generateMentalReport()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs py-3 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-indigo-950/50">
+                            <!-- File Icon -->
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            產出工作心理疾病鑑定書草案
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT: LUMBAR DISC HERNIATION -->
+        <div id="tab-lumbar" class="tab-content hidden space-y-8 animate-fadeIn">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Form Panel -->
+                <div class="lg:col-span-2 space-y-8">
+                    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                        <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
+                            <span class="w-2 h-7 bg-blue-500 rounded-full"></span>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-900">職業性腰椎椎間盤突出診斷評估</h3>
+                        </div>
+
+                        <!-- Step 1: Medical Verification -->
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                <span class="bg-blue-100 text-blue-700 w-5 h-5 rounded-full flex items-center justify-center text-xs">1</span>
+                                臨床醫學確診證據（三項皆需符合）
+                            </h4>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" id="l-med-symptom" onchange="calcLumbar()" class="mt-1 w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-blue-500" checked>
+                                    <span class="text-xs text-slate-600 leading-relaxed">
+                                        <strong>急性下肢痛麻</strong>、坐骨神經痛（背痛經由臀部輻射到下肢，可合併下背痛）。
+                                    </span>
+                                </label>
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" id="l-med-slrt" onchange="calcLumbar()" class="mt-1 w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-blue-500" checked>
+                                    <span class="text-xs text-slate-600 leading-relaxed">
+                                        <strong>直腿抬舉法 (SLRT) 30-70度</strong> 為陽性（至少兩次測試），或神經傳導與肌電圖檢驗明確證實為急性腰薦神經根病變。
+                                    </span>
+                                </label>
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" id="l-med-mri" onchange="calcLumbar()" class="mt-1 w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-blue-500" checked>
+                                    <span class="text-xs text-slate-600 leading-relaxed">
+                                        <strong>MRI 或 CT 顯著突出</strong>：單側腰椎椎間盤突出 (Herniation，包括 protrusion、extrusion 與 sequestration)，並由 L3/4 至 L5-S1 單/多椎節影響（若僅 Bulging 膨大或僅 L1/2、L2/3 突出則不符）。
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Exposure Inputs -->
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                <span class="bg-blue-100 text-blue-700 w-5 h-5 rounded-full flex items-center justify-center text-xs">2</span>
+                                經常搬抬重物工作量估算
+                            </h4>
+                            
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <!-- Gender Selection -->
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-500 mb-2">勞工生理性別：</label>
+                                        <select id="l-exp-gender" onchange="calcLumbar()" class="w-full text-xs bg-white border border-slate-300 rounded-lg p-2.5 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="male">男性 (標準重 20公斤, 每日2公噸)</option>
+                                            <option value="female">女性 (標準重 15公斤, 每日1.5公噸)</option>
+                                        </select>
+                                    </div>
+                                    <!-- Job Years -->
+                                    <div>
+                                        <div class="flex justify-between text-xs font-bold text-slate-500 mb-2">
+                                            <span>搬重工作年資：</span>
+                                            <span id="l-years-val" class="text-blue-600 font-bold">8 年</span>
+                                        </div>
+                                        <input type="range" id="l-exp-years" min="0" max="30" value="8" oninput="updateLumbarYears(this.value)" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-blue-600">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <!-- Annual days -->
+                                    <div>
+                                        <div class="flex justify-between text-xs font-bold text-slate-500 mb-2">
+                                            <span>每年工作日數：</span>
+                                            <span id="l-days-val" class="text-blue-600 font-bold">220 天</span>
+                                        </div>
+                                        <input type="range" id="l-exp-days" min="0" max="365" value="220" oninput="updateLumbarDays(this.value)" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-blue-600">
+                                    </div>
+                                    <!-- Single lift wt -->
+                                    <div>
+                                        <div class="flex justify-between text-xs font-bold text-slate-500 mb-2">
+                                            <span>單件負重量 (公斤)：</span>
+                                            <span id="l-weight-val" class="text-blue-600 font-bold">20 公斤</span>
+                                        </div>
+                                        <input type="range" id="l-exp-weight" min="0" max="60" value="20" oninput="updateLumbarWeight(this.value)" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-blue-600">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <!-- Daily total weight -->
+                                    <div>
+                                        <div class="flex justify-between text-xs font-bold text-slate-500 mb-2">
+                                            <span>每日搬運總重量 (公噸/t)：</span>
+                                            <span id="l-ton-val" class="text-blue-600 font-bold">2.0 公噸</span>
+                                        </div>
+                                        <input type="range" id="l-exp-ton" min="0" max="10" step="0.1" value="2.0" oninput="updateLumbarTon(this.value)" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-blue-600">
+                                    </div>
+                                    <!-- Shift duration ratio -->
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-500 mb-2">單班內工作時間佔比：</label>
+                                        <select id="l-exp-ratio" onchange="calcLumbar()" class="w-full text-xs bg-white border border-slate-300 rounded-lg p-2.5 focus:ring-blue-500">
+                                            <option value="yes">大半時間以上或至少達一半</option>
+                                            <option value="no">小於工作班之半數時間</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Ergonomic Adjustments (Reduced criteria) -->
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                <span class="bg-blue-100 text-blue-700 w-5 h-5 rounded-full flex items-center justify-center text-xs">3</span>
+                                特殊不良人因工程環境 (符合此等加強因子者，工作年資可下修至5年)
+                            </h4>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <label class="flex items-start gap-2 cursor-pointer">
+                                    <input type="checkbox" id="l-adj-shoulder" onchange="calcLumbar()" class="mt-1 w-4.5 h-4.5 text-blue-600 border-slate-300 rounded focus:ring-blue-500">
+                                    <span class="text-xs text-slate-600 leading-normal">超過肩部的搬抬動作、或長距離且大於1/2臂長遠距離搬移。</span>
+                                </label>
+                                <label class="flex items-start gap-2 cursor-pointer">
+                                    <input type="checkbox" id="l-adj-twisting" onchange="calcLumbar()" class="mt-1 w-4.5 h-4.5 text-blue-600 border-slate-300 rounded focus:ring-blue-500">
+                                    <span class="text-xs text-slate-600 leading-normal">經常有扭轉、彎曲腰部 (極度前傾等) 的不良姿勢。</span>
+                                </label>
+                                <label class="flex items-start gap-2 cursor-pointer">
+                                    <input type="checkbox" id="l-adj-freq" onchange="calcLumbar()" class="mt-1 w-4.5 h-4.5 text-blue-600 border-slate-300 rounded focus:ring-blue-500">
+                                    <span class="text-xs text-slate-600 leading-normal">每分鐘超過 1 次以上的快速高重複頻率搬運。</span>
+                                </label>
+                                <label class="flex items-start gap-2 cursor-pointer">
+                                    <input type="checkbox" id="l-adj-vibe" onchange="calcLumbar()" class="mt-1 w-4.5 h-4.5 text-blue-600 border-slate-300 rounded focus:ring-blue-500">
+                                    <span class="text-xs text-slate-600 leading-normal">暴露於全身垂直震動作業中 (如大卡車、起重機、曳引機駕駛)。</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Exclusions -->
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                <span class="bg-blue-100 text-blue-700 w-5 h-5 rounded-full flex items-center justify-center text-xs">4</span>
+                                非職業性排斥與混雜因子檢驗
+                            </h4>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" id="l-ex-slide" onchange="calcLumbar()" class="mt-1 w-4 h-4 text-blue-600 border-slate-300 rounded">
+                                    <span class="text-xs text-slate-600 leading-relaxed">
+                                        個案罹有重度脊椎病史：腰椎滑脫症 (Meyerding II度以上)、脊椎融合、嚴重脊椎側彎 (Cobb角>10~25度)、長短腳超3公分、或骨折對位不良。
+                                    </span>
+                                </label>
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" id="l-ex-obese" onchange="calcLumbar()" class="mt-1 w-4 h-4 text-blue-600 border-slate-300 rounded">
+                                    <span class="text-xs text-slate-600 leading-relaxed">
+                                        個人具基因與代謝疾病混雜：重度肥胖 (BMI &ge; 30)、極高身型 (BH &ge; 190公分)、極明顯家族病史、或吸菸病史。
+                                    </span>
+                                </label>
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" id="l-ex-delay" onchange="calcLumbar()" class="mt-1 w-4 h-4 text-blue-600 border-slate-300 rounded">
+                                    <span class="text-xs text-slate-600 leading-relaxed">
+                                        暴露結束時間至主觀症狀發生，<strong>超過半年 (6個月)</strong> 限期。
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Decision Diagnostic Outcome -->
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-slate-900 to-indigo-950 rounded-3xl p-6 sm:p-8 text-white border border-indigo-950/50 shadow-xl space-y-6 sticky top-24">
+                        <div class="border-b border-indigo-900/40 pb-4">
+                            <h3 class="text-base font-bold text-sky-400 tracking-wider uppercase">腰椎椎間盤突出判定結果</h3>
+                            <p class="text-[10px] text-slate-400">依黃百粲修訂之勞工保險職業病指引</p>
+                        </div>
+
+                        <!-- Metric Gauge -->
+                        <div class="flex flex-col items-center justify-center py-4 bg-slate-900/40 rounded-2xl border border-indigo-900/20">
+                            <span class="text-xs text-slate-400 font-bold mb-1">物理性暴露判定狀態</span>
+                            <span id="l-decision-status" class="text-2xl font-black text-rose-500">不符合暴露基準</span>
+                            <span id="l-decision-desc" class="text-[10px] text-slate-400 mt-2 text-center px-4 leading-relaxed">未達法規最低搬運公斤數與年資限界</span>
+                        </div>
+
+                        <!-- Analysis Breakdown -->
+                        <div class="space-y-3.5 text-xs text-slate-300">
+                            <div class="flex justify-between">
+                                <span>醫學證據檢核：</span>
+                                <span id="l-check-med" class="font-bold text-red-400">未齊全</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>暴露年資要求：</span>
+                                <span id="l-check-years" class="font-bold text-red-400">0 年</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>單次件重量檢核：</span>
+                                <span id="l-check-weight" class="font-bold text-red-400">0 公斤</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>每日總量檢核：</span>
+                                <span id="l-check-ton" class="font-bold text-red-400">0.0 公噸</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>人因減免年資：</span>
+                                <span id="l-check-adj" class="font-bold text-emerald-400">未觸發</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>骨骼基因排除：</span>
+                                <span id="l-check-exclude" class="font-bold text-emerald-400">安全</span>
+                            </div>
+                        </div>
+
+                        <!-- Verdict Card -->
+                        <div id="l-verdict-box" class="p-4 rounded-xl text-center font-bold text-sm bg-red-950 border border-red-900 text-red-200">
+                            非因職業暴露引起
+                        </div>
+
+                        <!-- Export Report Button -->
+                        <button onclick="generateLumbarReport()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs py-3 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-indigo-950/50">
+                            <!-- File Icon -->
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            產出腰椎疾病鑑定書草案
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT: BRAIN/CARDIOVASCULAR OVERWORK -->
+        <div id="tab-cardio" class="tab-content hidden space-y-8 animate-fadeIn">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Form Panel -->
+                <div class="lg:col-span-2 space-y-8">
+                    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                        <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
+                            <span class="w-2 h-7 bg-pink-500 rounded-full"></span>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-900">職業促發腦血管及心臟疾病判定</h3>
+                        </div>
+
+                        <!-- Step 1: Medical Diagnosis -->
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                <span class="bg-pink-100 text-pink-700 w-5 h-5 rounded-full flex items-center justify-center text-xs">1</span>
+                                醫學標的疾病確認 (Target Diseases)
+                            </h4>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-500 mb-2">臨床腦血管/心臟標的疾病：</label>
+                                    <select id="c-med-disease" onchange="calcCardio()" class="w-full text-xs bg-white border border-slate-300 rounded-lg p-2.5 focus:ring-pink-500 focus:border-pink-500">
+                                        <option value="stroke-hem">腦出血 / 蜘蛛膜下腔出血 / 腦中風</option>
+                                        <option value="stroke-inf">腦梗塞 / 高血壓性腦病變</option>
+                                        <option value="heart-inf">心肌梗塞 / 急性冠心症 / 狹心症</option>
+                                        <option value="heart-aortic">主動脈剝離 (非意外撞擊導致)</option>
+                                        <option value="heart-fail">急性心臟衰竭 / 嚴重型心律不整 / 心臟停止</option>
+                                        <option value="sudden">心因性猝死 / 突發性猝死</option>
+                                        <option value="none">非屬上述特定目標疾病 (需解剖大於50%貢獻度判決)</option>
+                                    </select>
+                                </div>
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" id="c-med-confirm" onchange="calcCardio()" class="mt-1 w-4 h-4 text-pink-600 border-slate-300 rounded focus:ring-pink-500" checked>
+                                    <span class="text-xs text-slate-600 leading-relaxed">
+                                        此診斷已由主治、專科或病理解剖醫師（如有猝死屍檢）開立證明並經臨床理學證據確診。
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Abnormal Events 24h & Short Term 1w -->
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                <span class="bg-pink-100 text-pink-700 w-5 h-5 rounded-full flex items-center justify-center text-xs">2</span>
+                                發病當時及一週內突發狀況評估
+                            </h4>
+                            
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                                <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">⚡ 發病前 24 小時內「異常事件」 (身體或精神負荷劇烈血壓震盪)</div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <label class="p-2.5 bg-white border border-slate-200 rounded-lg flex items-start gap-2.5 cursor-pointer">
+                                        <input type="checkbox" id="c-ev-mental" onchange="calcCardio()" class="mt-1 w-4 h-4 text-pink-600 border-slate-300 rounded">
+                                        <span class="text-xs text-slate-600"><strong>極度精神負荷</strong>：突發或難料強烈精神刺激事件（如高驚嚇、恐懼或遭受指責）。</span>
+                                    </label>
+                                    <label class="p-2.5 bg-white border border-slate-200 rounded-lg flex items-start gap-2.5 cursor-pointer">
+                                        <input type="checkbox" id="c-ev-physical" onchange="calcCardio()" class="mt-1 w-4 h-4 text-pink-600 border-slate-300 rounded">
+                                        <span class="text-xs text-slate-600"><strong>緊急身體負荷</strong>：突然發生事故，救助活動、撲火、重搬抬等高身體物理強度刺激。</span>
+                                    </label>
+                                    <label class="p-2.5 bg-white border border-slate-200 rounded-lg flex items-start gap-2.5 cursor-pointer">
+                                        <input type="checkbox" id="c-ev-temp" onchange="calcCardio()" class="mt-1 w-4 h-4 text-pink-600 border-slate-300 rounded">
+                                        <span class="text-xs text-slate-600"><strong>環境溫差急遽</strong>：在有顯著極大溫差場所頻繁進出，或在烈日下無水高度熱危害暴露。</span>
+                                    </label>
+                                </div>
+
+                                <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mt-4 mb-1">🕒 發病前 1 星期內「短期工作過重」 (高強度持續工作疲勞)</div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <label class="p-2.5 bg-white border border-slate-200 rounded-lg flex items-start gap-2.5 cursor-pointer">
+                                        <input type="checkbox" id="c-ev-weekot" onchange="calcCardio()" class="mt-1 w-4 h-4 text-pink-600 border-slate-300 rounded">
+                                        <span class="text-xs text-slate-600">發病前一週，每日高強度超長工作，工作量相較日常作業量劇烈增加且時程緊湊。</span>
+                                    </label>
+                                    <label class="p-2.5 bg-white border border-slate-200 rounded-lg flex items-start gap-2.5 cursor-pointer">
+                                        <input type="checkbox" id="c-ev-weekshift" onchange="calcCardio()" class="mt-1 w-4 h-4 text-pink-600 border-slate-300 rounded">
+                                        <span class="text-xs text-slate-600">突變的不規則輪班、夜間值勤大幅增加、頻繁跨時區國外出差。</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Overtime Months Slider (長期蓄積疲勞) -->
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                <span class="bg-pink-100 text-pink-700 w-5 h-5 rounded-full flex items-center justify-center text-xs">3</span>
+                                發病前 1 至 6 個月內「長期疲勞超時數」
+                            </h4>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-6">
+                                <p class="text-[11px] text-slate-400 mb-2">「加班時數」係指超出每週40小時之外的月超時數。請輸入或拖動發病前超時概況：</p>
+                                
+                                <div class="space-y-4">
+                                    <!-- Month 1 -->
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between text-xs">
+                                            <span class="font-bold text-slate-600">發病前第 1 個月：</span>
+                                            <span id="c-ot1-val" class="font-bold text-pink-600">0 小時</span>
+                                        </div>
+                                        <input type="range" id="c-ot1" min="0" max="150" value="45" oninput="updateCardioOT(1, this.value)" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-pink-600">
+                                    </div>
+                                    
+                                    <!-- Month 2-6 Averages -->
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between text-xs">
+                                            <span class="font-bold text-slate-600">發病前第 2~6 個月月平均：</span>
+                                            <span id="c-ot26-val" class="font-bold text-pink-600">0 小時</span>
+                                        </div>
+                                        <input type="range" id="c-ot26" min="0" max="150" value="45" oninput="updateCardioOT(26, this.value)" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-pink-600">
+                                    </div>
+                                </div>
+
+                                <div class="bg-white p-3 rounded-lg border border-slate-200/60 text-[10px] text-slate-500 space-y-1">
+                                    <div>🛑 <strong>法規限界依據：</strong></div>
+                                    <div>- 發病前1個月加班 <strong>&gt; 100小時</strong> &rArr; 極強相關。</div>
+                                    <div>- 發病前2~6個月月均加班 <strong>&gt; 80小時</strong> &rArr; 極強相關。</div>
+                                    <div>- 月均 <strong>&gt; 45小時</strong> &rArr; 隨加班時數增加呈比例增強。少於 45 小時則相關性薄弱。</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Co-morbidities & Personal Triggers -->
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                <span class="bg-pink-100 text-pink-700 w-5 h-5 rounded-full flex items-center justify-center text-xs">4</span>
+                                排除與混雜機制檢驗（自然惡化或職業以外因素）
+                            </h4>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" id="c-ex-other" onchange="calcCardio()" class="mt-1 w-4 h-4 text-pink-600 border-slate-300 rounded focus:ring-pink-500">
+                                    <span class="text-xs text-slate-600 leading-relaxed">
+                                        明確證實是由於非職業原因所促發（如個人自主的高強度極限運動、或毒品安非他命等藥物中毒致病）。
+                                    </span>
+                                </label>
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" id="c-ex-disease" onchange="calcCardio()" class="mt-1 w-4 h-4 text-pink-600 border-slate-300 rounded focus:ring-pink-500">
+                                    <span class="text-xs text-slate-600 leading-relaxed">
+                                        明確證實係完全由於血管先天病變自然進程或糖尿病、高血脂惡化自然發生（工作貢獻度未過50%）。
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Decision Diagnostic Outcome -->
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white border border-indigo-950/50 shadow-xl space-y-6 sticky top-24">
+                        <div class="border-b border-indigo-900/40 pb-4">
+                            <h3 class="text-base font-bold text-pink-400 tracking-wider uppercase">腦心血管過勞診斷評估</h3>
+                            <p class="text-[10px] text-slate-400">依據第四次修正腦心血管疾病認定指引</p>
+                        </div>
+
+                        <!-- Metric Gauge -->
+                        <div class="flex flex-col items-center justify-center py-4 bg-slate-900/40 rounded-2xl border border-indigo-900/20">
+                            <span class="text-xs text-slate-400 font-bold mb-1">超時疲勞相關性等級</span>
+                            <span id="c-decision-status" class="text-3xl font-black text-rose-500">相關性薄弱</span>
+                            <span id="c-decision-desc" class="text-[10px] text-slate-400 mt-2 text-center px-4 leading-relaxed">月均加班未達45小時，缺乏工作過重證據</span>
+                        </div>
+
+                        <!-- Analysis Breakdown -->
+                        <div class="space-y-3.5 text-xs text-slate-300">
+                            <div class="flex justify-between">
+                                <span>標的確認診斷：</span>
+                                <span id="c-check-med" class="font-bold text-red-400">未齊全</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>第 1 個月加班：</span>
+                                <span id="c-check-ot1" class="font-bold text-red-400">0 小時</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>2~6月均加班：</span>
+                                <span id="c-check-ot26" class="font-bold text-red-400">0 小時</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>24H內異常事件：</span>
+                                <span id="c-check-ev" class="font-bold text-slate-400">無勾選</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>1週內突發過重：</span>
+                                <span id="c-check-week" class="font-bold text-slate-400">無</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>混雜排除因子：</span>
+                                <span id="c-check-exclude" class="font-bold text-emerald-400">無排除阻礙</span>
+                            </div>
+                        </div>
+
+                        <!-- Verdict Card -->
+                        <div id="c-verdict-box" class="p-4 rounded-xl text-center font-bold text-sm bg-red-950 border border-red-900 text-red-200">
+                            非職業原因促發
+                        </div>
+
+                        <!-- Export Report Button -->
+                        <button onclick="generateCardioReport()" class="w-full bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs py-3 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-indigo-950/50">
+                            <!-- File Icon -->
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            產出腦心血管鑑定書草案
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- DIALOG/REPORT POPUP MODAL -->
+    <div id="report-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden z-50 items-center justify-center p-4">
+        <div class="bg-white w-full max-w-4xl max-h-[85vh] rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col animate-scaleUp">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 text-white flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <!-- Document Icon -->
+                    <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <h3 class="font-bold tracking-wide">職業病鑑定意見書草案 (職醫參考用)</h3>
+                </div>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white transition-colors duration-200">
+                    <!-- Close Icon -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <!-- Modal Content (Report Container) -->
+            <div class="p-6 overflow-y-auto flex-grow bg-slate-50 text-slate-800">
+                <div id="report-content" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-inner space-y-6">
+                    <!-- Content will be injected dynamically -->
+                </div>
+            </div>
+            <!-- Modal Footer -->
+            <div class="p-4 border-t border-slate-200 bg-slate-50 flex flex-col sm:flex-row justify-end items-center gap-3">
+                <span class="text-[10px] text-slate-400 italic mr-auto">本意見書依指引算法動態產生，列印或匯出時請妥善核對案情</span>
+                <button onclick="copyReportText()" class="w-full sm:w-auto bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs py-2.5 px-5 rounded-xl transition-colors">
+                    複製意見書純文字
+                </button>
+                <button onclick="printReport()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2.5 px-5 rounded-xl transition-colors">
+                    預覽列印
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-500 py-6 mt-12 border-t border-slate-800 text-xs text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="font-medium">國家職業疾病認定科學化評估決策支援系統 · 中華民國職業醫學基準整合版</p>
+            <p class="mt-2 text-slate-600">本系統提供工作壓力、骨骼肌肉及循環系統等之定量與定性科學推估演算。請結合臨床個案實地勞動條件評估使用。</p>
+        </div>
+    </footer>
+
+    <!-- INLINE JAVASCRIPT FOR DYNAMIC LOGIC AND INTERACTIVITY -->
+    <script>
+        // GLOBAL STATE MANAGEMENT
+        const state = {
+            mental: {
+                hasIcd: true,
+                hasMin6m: true,
+                otHours: 45,
+                specialEvents: {
+                    life: false,
+                    death: false,
+                    harass: false,
+                    overwork: false
+                },
+                selectedEvents: [],
+                hasNonwork: false,
+                hasHistory: false
+            },
+            lumbar: {
+                symptom: true,
+                slrt: true,
+                mri: true,
+                gender: 'male',
+                years: 8,
+                days: 220,
+                weight: 20,
+                ton: 2.0,
+                ratio: 'yes',
+                adjustments: {
+                    shoulder: false,
+                    twisting: false,
+                    freq: false,
+                    vibe: false
+                },
+                exclusions: {
+                    slide: false,
+                    obese: false,
+                    delay: false
+                }
+            },
+            cardio: {
+                disease: 'stroke-hem',
+                confirmed: true,
+                events: {
+                    mental: false,
+                    physical: false,
+                    temp: false
+                },
+                shortTerm: {
+                    weekot: false,
+                    weekshift: false
+                },
+                overtime: {
+                    m1: 45,
+                    m26: 45
+                },
+                exclusions: {
+                    other: false,
+                    disease: false
+                }
+            }
+        };
+
+        // TAB SWITCHER
+        function switchTab(tabId) {
+            // Hide all contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+            
+            // Show target
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Deactivate all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.className = "tab-btn flex items-center justify-center gap-2 py-3 px-3 rounded-lg text-sm font-bold text-slate-600 hover:text-indigo-950 transition-all duration-300";
+            });
+
+            // Activate current button
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = "tab-btn active-tab flex items-center justify-center gap-2 py-3 px-3 rounded-lg text-sm font-bold transition-all duration-300 shadow bg-white text-indigo-950";
+            }
+
+            // Recalculate on switch
+            if (tabId === 'tab-mental') calcMentalStress();
+            if (tabId === 'tab-lumbar') calcLumbar();
+            if (tabId === 'tab-cardio') calcCardio();
+        }
+
+        // --- MENTAL HEALTH SECTION LOGIC ---
+        function updateMentalOT(val) {
+            document.getElementById('m-ot-val').innerText = `${val} 小時`;
+            state.mental.otHours = parseInt(val);
+            
+            // Overtime >= 160 hrs forces special event Overwork rule
+            const overworkCheck = document.getElementById('m-se-overwork');
+            if (state.mental.otHours >= 160) {
+                overworkCheck.checked = true;
+                overworkCheck.disabled = true;
+            } else {
+                overworkCheck.disabled = false;
+            }
+            calcMentalStress();
+        }
+
+        function calcMentalStress() {
+            // Read UI Checkboxes
+            state.mental.hasIcd = document.getElementById('m-diag-icd').checked;
+            state.mental.hasMin6m = document.getElementById('m-diag-6m').checked;
+            state.mental.hasNonwork = document.getElementById('m-ex-nonwork').checked;
+            state.mental.hasHistory = document.getElementById('m-ex-history').checked;
+
+            state.mental.specialEvents.life = document.getElementById('m-se-life').checked;
+            state.mental.specialEvents.death = document.getElementById('m-se-death').checked;
+            state.mental.specialEvents.harass = document.getElementById('m-se-harass').checked;
+            state.mental.specialEvents.overwork = document.getElementById('m-se-overwork').checked || (state.mental.otHours >= 160);
+
+            // Fetch dynamic checklist events
+            state.mental.selectedEvents = [];
+            const eventElms = document.querySelectorAll('.m-event:checked');
+            eventElms.forEach(el => {
+                state.mental.selectedEvents.push({
+                    name: el.value,
+                    intensity: parseInt(el.getAttribute('data-intensity')) // 3 = Strong/III, 2 = Medium/II
+                });
+            });
+
+            // Diagnosis Check indicator
+            const checkDiag = document.getElementById('m-check-diag');
+            if (state.mental.hasIcd && state.mental.hasMin6m) {
+                checkDiag.innerText = "已齊備";
+                checkDiag.className = "font-bold text-emerald-400";
+            } else {
+                checkDiag.innerText = "不齊備";
+                checkDiag.className = "font-bold text-rose-500";
+            }
+
+            // Special Event Indicator
+            const checkSe = document.getElementById('m-check-se');
+            const hasAnySe = Object.values(state.mental.specialEvents).some(v => v);
+            if (hasAnySe) {
+                checkSe.innerText = "已勾選";
+                checkSe.className = "font-bold text-red-400";
+            } else {
+                checkSe.innerText = "無";
+                checkSe.className = "font-bold text-slate-400";
+            }
+
+            // Overtime Check
+            const checkOt = document.getElementById('m-check-ot');
+            if (state.mental.otHours >= 160) {
+                checkOt.innerText = "直判強 (160h+)";
+                checkOt.className = "font-bold text-red-400";
+            } else if (state.mental.otHours >= 100) {
+                checkOt.innerText = "大幅提高 (100h+)";
+                checkOt.className = "font-bold text-amber-400";
+            } else if (state.mental.otHours >= 45) {
+                checkOt.innerText = "中度負擔 (45h+)";
+                checkOt.className = "font-bold text-yellow-400";
+            } else {
+                checkOt.innerText = "常態無影響";
+                checkOt.className = "font-bold text-slate-400";
+            }
+
+            // Selected specific items count
+            document.getElementById('m-check-events').innerText = `${state.mental.selectedEvents.length} 項`;
+            const checkEvents = document.getElementById('m-check-events');
+            if (state.mental.selectedEvents.length > 0) {
+                checkEvents.className = "font-bold text-amber-400";
+            } else {
+                checkEvents.className = "font-bold text-slate-400";
+            }
+
+            // Excludes check
+            const checkExclude = document.getElementById('m-check-exclude');
+            if (state.mental.hasNonwork || state.mental.hasHistory) {
+                checkExclude.innerText = "具混雜風險";
+                checkExclude.className = "font-bold text-amber-400";
+            } else {
+                checkExclude.innerText = "無排除疑慮";
+                checkExclude.className = "font-bold text-emerald-400";
+            }
+
+            // CORE LOGIC ALGORITHM
+            let stressLevel = '弱';
+            let description = '日常生活中常見，一般只能認定弱壓力';
+            
+            // 1. Any Special Event triggers STRONG
+            if (hasAnySe) {
+                stressLevel = '強';
+                description = '因勾選特別事件直判或加班超出160小時，直接評定為強烈心理壓力。';
+            } 
+            // 2. Strong items from Table 1 triggers STRONG (intensity 3 items)
+            else if (state.mental.selectedEvents.some(ev => ev.intensity === 3)) {
+                stressLevel = '強';
+                description = '包含強烈性騷擾、逼退、或造成會對公司經營產生影響等重大疏失，直接綜合評估為強。';
+            } 
+            // 3. Medium item + long-term overtime triggers STRONG
+            else if (state.mental.selectedEvents.some(ev => ev.intensity === 2) && state.mental.otHours >= 100) {
+                stressLevel = '強';
+                description = '事件本身心理壓力為「中」，且事後伴隨常態性極長加班(超出100小時以上)，綜合評估為強。';
+            }
+            // 4. Any Medium item triggers MEDIUM
+            else if (state.mental.selectedEvents.some(ev => ev.intensity === 2) || state.mental.otHours >= 80) {
+                stressLevel = '中';
+                description = '事件雖然比日常更具負荷，尚無法直接認定為極其強烈。';
+            }
+
+            // Update UI Gauges
+            const levelEl = document.getElementById('m-decision-level');
+            levelEl.innerText = stressLevel;
+            document.getElementById('m-decision-desc').innerText = description;
+
+            if (stressLevel === '強') {
+                levelEl.className = "text-4xl font-black text-rose-500 animate-pulse";
+            } else if (stressLevel === '中') {
+                levelEl.className = "text-4xl font-black text-amber-500";
+            } else {
+                levelEl.className = "text-4xl font-black text-slate-300";
+            }
+
+            // Final Verdict Box
+            const verdictBox = document.getElementById('m-verdict-box');
+            if (!state.mental.hasIcd || !state.mental.hasMin6m) {
+                verdictBox.innerText = "醫學基本診斷條件未齊全 (不予認定)";
+                verdictBox.className = "p-4 rounded-xl text-center font-bold text-sm bg-rose-950 border border-rose-900 text-rose-200";
+            } else if (state.mental.hasHistory) {
+                verdictBox.innerText = "雖達壓力標準，但存有個人重度精神病史或物質濫用排除條款 (慎重認定)";
+                verdictBox.className = "p-4 rounded-xl text-center font-bold text-sm bg-amber-950 border border-amber-900 text-amber-200";
+            } else if (stressLevel === '強') {
+                verdictBox.innerText = "完全符合認定條件：工作相關心理壓力引起精神疾病";
+                verdictBox.className = "p-4 rounded-xl text-center font-bold text-sm bg-emerald-950 border border-emerald-900 text-emerald-200";
+            } else {
+                verdictBox.innerText = "不符合認定必要條件：工作壓力未達「強」或無足夠證據";
+                verdictBox.className = "p-4 rounded-xl text-center font-bold text-sm bg-slate-800 border border-slate-700 text-slate-300";
+            }
+        }
+
+        // --- LUMBAR DISC HERNIATION SECTION LOGIC ---
+        function updateLumbarYears(val) {
+            document.getElementById('l-years-val').innerText = `${val} 年`;
+            state.lumbar.years = parseInt(val);
+            calcLumbar();
+        }
+
+        function updateLumbarDays(val) {
+            document.getElementById('l-days-val').innerText = `${val} 天`;
+            state.lumbar.days = parseInt(val);
+            calcLumbar();
+        }
+
+        function updateLumbarWeight(val) {
+            document.getElementById('l-weight-val').innerText = `${val} 公斤`;
+            state.lumbar.weight = parseInt(val);
+            calcLumbar();
+        }
+
+        function updateLumbarTon(val) {
+            document.getElementById('l-ton-val').innerText = `${val} 公噸`;
+            state.lumbar.ton = parseFloat(val);
+            calcLumbar();
+        }
+
+        function calcLumbar() {
+            // Read checkboxes
+            state.lumbar.symptom = document.getElementById('l-med-symptom').checked;
+            state.lumbar.slrt = document.getElementById('l-med-slrt').checked;
+            state.lumbar.mri = document.getElementById('l-med-mri').checked;
+            state.lumbar.gender = document.getElementById('l-exp-gender').value;
+            state.lumbar.ratio = document.getElementById('l-exp-ratio').value;
+
+            state.lumbar.adjustments.shoulder = document.getElementById('l-adj-shoulder').checked;
+            state.lumbar.adjustments.twisting = document.getElementById('l-adj-twisting').checked;
+            state.lumbar.adjustments.freq = document.getElementById('l-adj-freq').checked;
+            state.lumbar.adjustments.vibe = document.getElementById('l-adj-vibe').checked;
+
+            state.lumbar.exclusions.slide = document.getElementById('l-ex-slide').checked;
+            state.lumbar.exclusions.obese = document.getElementById('l-ex-obese').checked;
+            state.lumbar.exclusions.delay = document.getElementById('l-ex-delay').checked;
+
+            // Update Breakdown UI
+            const checkMed = document.getElementById('l-check-med');
+            const hasMedAll = state.lumbar.symptom && state.lumbar.slrt && state.lumbar.mri;
+            if (hasMedAll) {
+                checkMed.innerText = "三項全符合";
+                checkMed.className = "font-bold text-emerald-400";
+            } else {
+                checkMed.innerText = "未齊全";
+                checkMed.className = "font-bold text-rose-500";
+            }
+
+            // Years check
+            const checkYears = document.getElementById('l-check-years');
+            checkYears.innerText = `${state.lumbar.years} 年`;
+            
+            // Weight check
+            const checkWeight = document.getElementById('l-check-weight');
+            checkWeight.innerText = `${state.lumbar.weight} 公斤`;
+
+            // Daily Ton check
+            const checkTon = document.getElementById('l-check-ton');
+            checkTon.innerText = `${state.lumbar.ton} 公噸`;
+
+            // Adjustments check
+            const checkAdj = document.getElementById('l-check-adj');
+            const hasAdj = Object.values(state.lumbar.adjustments).some(v => v);
+            if (hasAdj) {
+                checkAdj.innerText = "已觸發年資減免";
+                checkAdj.className = "font-bold text-sky-400";
+            } else {
+                checkAdj.innerText = "未觸發";
+                checkAdj.className = "font-bold text-slate-400";
+            }
+
+            // Excludes check
+            const checkExclude = document.getElementById('l-check-exclude');
+            const hasAnyExclude = Object.values(state.lumbar.exclusions).some(v => v);
+            if (hasAnyExclude) {
+                checkExclude.innerText = "有混雜疑慮";
+                checkExclude.className = "font-bold text-rose-500";
+            } else {
+                checkExclude.innerText = "排除無礙";
+                checkExclude.className = "font-bold text-emerald-400";
+            }
+
+            // EVALUATION ALGORITHM
+            let yearLimit = hasAdj ? 5 : 8; // If bad ergonomics, reduce years to 5
+            let wtLimit = state.lumbar.gender === 'male' ? 20 : 15;
+            let tonLimit = state.lumbar.gender === 'male' ? 2.0 : 1.5;
+
+            // Conditions validation
+            let yearOk = state.lumbar.years >= yearLimit;
+            let daysOk = state.lumbar.days >= 220;
+            let wtOk = state.lumbar.weight >= wtLimit;
+            let tonOk = state.lumbar.ton >= tonLimit;
+            let ratioOk = state.lumbar.ratio === 'yes';
+
+            let exposureOk = yearOk && daysOk && wtOk && tonOk && ratioOk;
+
+            // Highlight sub-verdicts
+            checkYears.className = yearOk ? "font-bold text-emerald-400" : "font-bold text-rose-500";
+            checkWeight.className = wtOk ? "font-bold text-emerald-400" : "font-bold text-rose-500";
+            checkTon.className = tonOk ? "font-bold text-emerald-400" : "font-bold text-rose-500";
+
+            // Final outputs
+            const statusEl = document.getElementById('l-decision-status');
+            const descEl = document.getElementById('l-decision-desc');
+            const verdictBox = document.getElementById('l-verdict-box');
+
+            if (!hasMedAll) {
+                statusEl.innerText = "臨床診斷不齊全";
+                statusEl.className = "text-2xl font-black text-rose-500";
+                descEl.innerText = "缺乏坐骨神經、SLRT、或影像中突出的明確醫學聯動。";
+                verdictBox.innerText = "非職業原因引起 (臨床診斷未達標準)";
+                verdictBox.className = "p-4 rounded-xl text-center font-bold text-sm bg-rose-950 border border-rose-900 text-rose-200";
+            } else if (hasAnyExclude) {
+                statusEl.innerText = "排除或時效超期";
+                statusEl.className = "text-2xl font-black text-amber-500";
+                descEl.innerText = "存在中度滑脫症、極度過重、或發病時間已大於暴露中止半年之限期。";
+                verdictBox.innerText = "不予認定：被排除條款或時間阻斷所排除";
+                verdictBox.className = "p-4 rounded-xl text-center font-bold text-sm bg-amber-950 border border-amber-900 text-amber-200";
+            } else if (exposureOk) {
+                statusEl.innerText = "符合暴露基準";
+                statusEl.className = "text-2xl font-black text-emerald-500 animate-pulse";
+                descEl.innerText = `完全符合 ${yearLimit}年年資、${wtLimit}公斤件重及每日運送 ${tonLimit}公噸之規範。`;
+                verdictBox.innerText = "鑑定結果：應認定為職業性腰椎椎間盤突出";
+                verdictBox.className = "p-4 rounded-xl text-center font-bold text-sm bg-emerald-950 border border-emerald-900 text-emerald-200";
+            } else {
+                statusEl.innerText = "暴露強度不符";
+                statusEl.className = "text-2xl font-black text-rose-500";
+                descEl.innerText = `年資未達 ${yearLimit}年、或每日運送量未達 ${tonLimit}公噸 (或非大半工作時間暴露)。`;
+                verdictBox.innerText = "非職業性原因引起 (物理搬運量不足)";
+                verdictBox.className = "p-4 rounded-xl text-center font-bold text-sm bg-slate-800 border border-slate-700 text-slate-300";
+            }
+        }
+
+        // --- BRAIN & CARDIOVASCULAR SECTION LOGIC ---
+        function updateCardioOT(month, val) {
+            if (month === 1) {
+                document.getElementById('c-ot1-val').innerText = `${val} 小時`;
+                state.cardio.overtime.m1 = parseInt(val);
+            } else {
+                document.getElementById('c-ot26-val').innerText = `${val} 小時`;
+                state.cardio.overtime.m26 = parseInt(val);
+            }
+            calcCardio();
+        }
+
+        // --- CALC CARDIO ---
+        function calcCardio() {
+            // Read inputs
+            state.cardio.disease = document.getElementById('c-med-disease').value;
+            state.cardio.confirmed = document.getElementById('c-med-confirm').checked;
+
+            state.cardio.events.mental = document.getElementById('c-ev-mental').checked;
+            state.cardio.events.physical = document.getElementById('c-ev-physical').checked;
+            state.cardio.events.temp = document.getElementById('c-ev-temp').checked;
+
+            state.cardio.shortTerm.weekot = document.getElementById('c-ev-weekot').checked;
+            state.cardio.shortTerm.weekshift = document.getElementById('c-ev-weekshift').checked;
+
+            state.cardio.exclusions.other = document.getElementById('c-ex-other').checked;
+            state.cardio.exclusions.disease = document.getElementById('c-ex-disease').checked;
+
+            // Breakdown UI Checks
+            const checkMed = document.getElementById('c-check-med');
+            if (state.cardio.disease !== 'none' && state.cardio.confirmed) {
+                checkMed.innerText = "已齊全 (目標)";
+                checkMed.className = "font-bold text-emerald-400";
+            } else if (state.cardio.confirmed) {
+                checkMed.innerText = "非目標疾病 (待審)";
+                checkMed.className = "font-bold text-amber-400";
+            } else {
+                checkMed.innerText = "未齊全";
+                checkMed.className = "font-bold text-rose-500";
+            }
+
+            // Overtime 1
+            const checkOt1 = document.getElementById('c-check-ot1');
+            checkOt1.innerText = `${state.cardio.overtime.m1} 小時`;
+            if (state.cardio.overtime.m1 >= 100) {
+                checkOt1.className = "font-bold text-red-400";
+            } else if (state.cardio.overtime.m1 >= 45) {
+                checkOt1.className = "font-bold text-amber-400";
+            } else {
+                checkOt1.className = "font-bold text-slate-400";
+            }
+
+            // Overtime 2-6
+            const checkOt26 = document.getElementById('c-check-ot26');
+            checkOt26.innerText = `${state.cardio.overtime.m26} 小時`;
+            if (state.cardio.overtime.m26 >= 80) {
+                checkOt26.className = "font-bold text-red-400";
+            } else if (state.cardio.overtime.m26 >= 45) {
+                checkOt26.className = "font-bold text-amber-400";
+            } else {
+                checkOt26.className = "font-bold text-slate-400";
+            }
+
+            // 24H abnormal check
+            const hasAbnormal = Object.values(state.cardio.events).some(v => v);
+            const checkEv = document.getElementById('c-check-ev');
+            if (hasAbnormal) {
+                checkEv.innerText = "已促發特別負荷";
+                checkEv.className = "font-bold text-red-400";
+            } else {
+                checkEv.innerText = "無";
+                checkEv.className = "font-bold text-slate-400";
+            }
+
+            // 1w short term
+            const hasShortTerm = Object.values(state.cardio.shortTerm).some(v => v);
+            const checkWeek = document.getElementById('c-check-week');
+            if (hasShortTerm) {
+                checkWeek.innerText = "已符合短期過重";
+                checkWeek.className = "font-bold text-amber-400";
+            } else {
+                checkWeek.innerText = "無";
+                checkWeek.className = "font-bold text-slate-400";
+            }
+
+            // Excludes check
+            const checkExclude = document.getElementById('c-check-exclude');
+            const hasAnyExclude = Object.values(state.cardio.exclusions).some(v => v);
+            if (hasAnyExclude) {
+                checkExclude.innerText = "有非職業混雜";
+                checkExclude.className = "font-bold text-rose-500";
+            } else {
+                checkExclude.innerText = "排除無礙";
+                checkExclude.className = "font-bold text-emerald-400";
+            }
+
+            // DECISION ALGORITHM
+            let correlation = '相關性薄弱';
+            let desc = '發病前超時疲勞未達臨界點且無突發特殊危害負荷。';
+
+            // 1. Extreme relationship: Overtime Month 1 >= 100 hr OR Month 2-6 avg >= 80 hr
+            if (state.cardio.overtime.m1 >= 100 || state.cardio.overtime.m26 >= 80) {
+                correlation = '極強相關性';
+                desc = '工作時數超出 100 小時(單月)或均值達 80 小時，極強累積過勞相關。';
+            } 
+            // 2. High workload / short term events + any medium overtime
+            else if (hasAbnormal) {
+                correlation = '具顯著相關';
+                desc = '發病24小時內有突發劇烈刺激/特殊物理負荷異常事件，與發病有明確因果。';
+            }
+            // 3. Medium relationship: over 45 hrs
+            else if (state.cardio.overtime.m1 >= 45 || state.cardio.overtime.m26 >= 45 || hasShortTerm) {
+                correlation = '具相關性 (比例增強)';
+                desc = '月超時工作大於 45 小時，相關性強度隨著超時時數成正比上升。';
+            }
+
+            // Update status UI
+            const statusEl = document.getElementById('c-decision-status');
+            statusEl.innerText = correlation;
+            document.getElementById('c-decision-desc').innerText = desc;
+
+            if (correlation === '極強相關性') {
+                statusEl.className = "text-3xl font-black text-rose-500 animate-pulse";
+            } else if (correlation === '具顯著相關' || correlation === '具相關性 (比例增強)') {
+                statusEl.className = "text-2xl font-black text-amber-500";
+            } else {
+                statusEl.className = "text-2xl font-black text-slate-300";
+            }
+
+            // Verdict Box UI
+            const verdictBox = document.getElementById('c-verdict-box');
+            if (!state.cardio.confirmed) {
+                verdictBox.innerText = "臨床醫學病歷或解剖未能確診診斷 (不予認定)";
+                verdictBox.className = "p-4 rounded-xl text-center font-bold text-sm bg-rose-950 border border-rose-900 text-rose-200";
+            } else if (hasAnyExclude) {
+                verdictBox.innerText = "雖存有過勞數據，但已遭非工作藥物/自主劇烈運動等確鑿因果阻斷 (不予認定)";
+                verdictBox.className = "p-4 rounded-xl text-center font-bold text-sm bg-amber-950 border border-amber-900 text-amber-200";
+            } else if (correlation === '極強相關性' || correlation === '具顯著相關') {
+                verdictBox.innerText = "完全符合法規：認定為職業原因促發腦心血管疾病";
+                verdictBox.className = "p-4 rounded-xl text-center font-bold text-sm bg-emerald-950 border border-emerald-900 text-emerald-200";
+            } else if (correlation === '具相關性 (比例增強)') {
+                verdictBox.innerText = "部分符合基準：建議綜合判定其疲勞因子與原有病灶之貢獻度";
+                verdictBox.className = "p-4 rounded-xl text-center font-bold text-sm bg-amber-950 border border-amber-900 text-amber-200";
+            } else {
+                verdictBox.innerText = "不予認定：工作疲勞與發病之間相關性極度薄弱";
+                verdictBox.className = "p-4 rounded-xl text-center font-bold text-sm bg-slate-800 border border-slate-700 text-slate-300";
+            }
+        }
+
+
+        // --- MODAL & REPORT EXPORT FUNCTIONS ---
+        function showModal(contentHtml) {
+            const modal = document.getElementById('report-modal');
+            const reportContent = document.getElementById('report-content');
+            reportContent.innerHTML = contentHtml;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('report-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyReportText() {
+            const content = document.getElementById('report-content').innerText;
+            // Use fallback standard copy due to iframe security constraints
+            const textarea = document.createElement('textarea');
+            textarea.value = content;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                alert('意見書草案純文字已成功複製至剪貼簿！');
+            } catch (err) {
+                alert('複製失敗，請手動全選文字。');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function printReport() {
+            window.print();
+        }
+
+        // --- REPORT TEMPLATE GENERATION ---
+        function generateMentalReport() {
+            calcMentalStress(); // force refresh state
+            const statusText = document.getElementById('m-decision-level').innerText;
+            const verdictText = document.getElementById('m-verdict-box').innerText;
+
+            let eventsSummary = state.mental.selectedEvents.map(e => `<li>- ${e.name} (強度等級: ${e.intensity === 3 ? '重度' : '中度'})</li>`).join('\n') || '<li>- 無顯著具體特定壓力事件勾選</li>';
+            let seSummary = [];
+            if (state.mental.specialEvents.life) seSummary.push("攸關生死極度痛苦職災");
+            if (state.mental.specialEvents.death) seSummary.push("導致他人重大死亡傷害業務失誤");
+            if (state.mental.specialEvents.harass) seSummary.push("嚴重性騷擾或猥褻");
+            if (state.mental.specialEvents.overwork) seSummary.push("發病前一個月超時加班160h+");
+            let seText = seSummary.length > 0 ? seSummary.join(', ') : '無符合直判特別事件';
+
+            let reportHtml = `
+                <div class="space-y-4 font-mono text-slate-800">
+                    <div class="text-center border-b border-slate-200 pb-4">
+                        <h2 class="text-xl font-bold tracking-wider">工作相關心理壓力事件引起精神疾病鑑定意見書草案</h2>
+                        <p class="text-xs text-slate-500 mt-1">本鑑定格式參考勞動部職安署111年修正之最新指引</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 text-xs">
+                        <div><strong>疾病確診診斷：</strong> ${state.mental.hasIcd ? '符合 (ICD-10 F2-F9)' : '未齊全或非特定對象'}</div>
+                        <div><strong>精神專科就醫史：</strong> ${state.mental.hasMin6m ? '已具6個月及6次以上門診追蹤' : '不符追蹤門檻'}</div>
+                        <div><strong>心理壓力等級：</strong> <span class="text-indigo-600 font-bold">${statusText}</span></div>
+                        <div><strong>排除與歷史排除：</strong> ${state.mental.hasHistory ? '存有個人物質濫用或先天宿疾' : '無排除事項'}</div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-4 space-y-2 text-xs">
+                        <h4 class="font-bold text-slate-900 uppercase">一、業務造成的「特別事件」比對狀況：</h4>
+                        <p class="text-slate-600 pl-4 bg-slate-50 py-2 rounded">${seText}</p>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <h4 class="font-bold text-slate-900 uppercase">二、特定具體業務事件：</h4>
+                        <ul class="text-slate-600 pl-4 space-y-1">
+                            ${eventsSummary}
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <h4 class="font-bold text-slate-900 uppercase">三、工作時間與超時疲勞度 (超時加乘)：</h4>
+                        <p class="text-slate-600 pl-4">發病前一個月常態性加班時數為：<strong>${state.mental.otHours} 小時</strong>。</p>
+                        <p class="text-[11px] text-slate-500 pl-4">${state.mental.otHours >= 100 ? '（備註：已符合月均100小時以上之常態性極度勞動，能將「中」事件大幅提昇為「強」）' : '（備註：未達月均100小時常態疲勞突發臨界）'}</p>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <h4 class="font-bold text-slate-900 uppercase">四、業務以外的干擾性因子：</h4>
+                        <p class="text-slate-600 pl-4">${state.mental.hasNonwork ? '存有發病前1年非因工作之重大生活危機（如配偶喪亡、失戀或債務危機）' : '無明顯排除性非工作事件'}</p>
+                    </div>
+
+                    <div class="border-t-2 border-dashed border-slate-200 pt-4 bg-slate-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-slate-900 text-sm">五、鑑定終端決策意見：</h4>
+                        <p class="font-bold text-indigo-900 text-xs mt-2 pl-2 border-l-2 border-indigo-600">${verdictText}</p>
+                        <p class="text-[10px] text-slate-500 mt-2 leading-relaxed">
+                            [鑑定說明] 本意見書判定係依循「工作心理壓力強度判定基準」進行推演。若個案確診符合F2-F4，且壓力強度達「強」，且排除一年內無症狀歷史再發病、或重度物質濫用、或極其確鑿的配偶/至親喪亡非工作事件之因果，則應給予職業災害認定保障。
+                        </p>
+                    </div>
+                </div>
+            `;
+            showModal(reportHtml);
+        }
+
+        function generateLumbarReport() {
+            calcLumbar();
+            const statusText = document.getElementById('l-decision-status').innerText;
+            const verdictText = document.getElementById('l-verdict-box').innerText;
+
+            let adjList = [];
+            if (state.lumbar.adjustments.shoulder) adjList.push("高於肩膀或超1/2臂長操作");
+            if (state.lumbar.adjustments.twisting) adjList.push("極度前傾/彎曲/扭轉不良姿勢");
+            if (state.lumbar.adjustments.freq) adjList.push("每分鐘超1次快速高重複頻率");
+            if (state.lumbar.adjustments.vibe) adjList.push("垂直全身震動作業環境");
+            let adjText = adjList.length > 0 ? adjList.join(', ') : '無人因減免加強因子勾選';
+
+            let reportHtml = `
+                <div class="space-y-4 font-mono text-slate-800">
+                    <div class="text-center border-b border-slate-200 pb-4">
+                        <h2 class="text-xl font-bold tracking-wider">職業性腰椎椎間盤突出鑑定意見書草案</h2>
+                        <p class="text-xs text-slate-500 mt-1">本意見書參考中華民國107年修正之職業性腰椎椎間盤突出認定基準</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 text-xs">
+                        <div><strong>生理性別：</strong> ${state.lumbar.gender === 'male' ? '男性 (基準 20公斤, 2t/日)' : '女性 (基準 15公斤, 1.5t/日)'}</div>
+                        <div><strong>醫學診斷檢核：</strong> ${state.lumbar.symptom && state.lumbar.slrt && state.lumbar.mri ? '完全符合醫學黃金三角證據' : '未完全符合三項醫學前提'}</div>
+                        <div><strong>搬重工作年資：</strong> ${state.lumbar.years} 年</div>
+                        <div><strong>每年工作天數：</strong> ${state.lumbar.days} 天</div>
+                        <div><strong>單件負重重量：</strong> ${state.lumbar.weight} 公斤</div>
+                        <div><strong>每日運送總量：</strong> ${state.lumbar.ton} 公噸</div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-4 space-y-2 text-xs">
+                        <h4 class="font-bold text-slate-900 uppercase">一、物理性暴露及人因工學加強因子檢驗：</h4>
+                        <p class="text-slate-600 pl-4 bg-slate-50 py-2 rounded">
+                            ${adjText}
+                        </p>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <h4 class="font-bold text-slate-900 uppercase">二、非職業骨骼與退化排除性檢核：</h4>
+                        <ul class="text-slate-600 pl-4 space-y-1">
+                            <li>- 腰椎滑脫、側彎或長短腳嚴重畸形：${state.lumbar.exclusions.slide ? '是（存在重大混雜退化，不符條件）' : '無'}</li>
+                            <li>- 基因/肥胖(BMI&ge;30)或吸菸：${state.lumbar.exclusions.obese ? '是（存有個人干擾排除疑慮）' : '無'}</li>
+                            <li>- 暴露終止到發病是否超過半年限期：${state.lumbar.exclusions.delay ? '是（超過時效阻斷）' : '否（符合時序性）'}</li>
+                        </ul>
+                    </div>
+
+                    <div class="border-t-2 border-dashed border-slate-200 pt-4 bg-slate-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-slate-900 text-sm">三、鑑定終端決策意見：</h4>
+                        <p class="font-bold text-blue-900 text-xs mt-2 pl-2 border-l-2 border-blue-600">${verdictText}</p>
+                        <p class="text-[10px] text-slate-500 mt-2 leading-relaxed">
+                            [鑑定說明] 本意見書判定係依循「物理性暴露檢核與人因負荷條件」進行。若個案完全符合醫學三前提（下肢放射痛、SLRT陽性、MRI影像突出確診），工作年資達 8年（人因不良者5年），符合搬重限值與每日公噸數且無滑脫或BMI過度高排除疑慮者，則應予以職業病認定。
+                        </p>
+                    </div>
+                </div>
+            `;
+            showModal(reportHtml);
+        }
+
+        function generateCardioReport() {
+            calcCardio();
+            const statusText = document.getElementById('c-decision-status').innerText;
+            const verdictText = document.getElementById('c-verdict-box').innerText;
+
+            let reportHtml = `
+                <div class="space-y-4 font-mono text-slate-800">
+                    <div class="text-center border-b border-slate-200 pb-4">
+                        <h2 class="text-xl font-bold tracking-wider">職業促發腦血管及心臟疾病鑑定意見書草案</h2>
+                        <p class="text-xs text-slate-500 mt-1">本意見書參考勞安行政指導 107年修正第四次腦心血管認定指引</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 text-xs">
+                        <div><strong>心血管確診病名：</strong> ${document.getElementById('c-med-disease').options[document.getElementById('c-med-disease').selectedIndex].text}</div>
+                        <div><strong>專科診斷核定：</strong> ${state.cardio.confirmed ? '已齊備證明' : '未具備'}</div>
+                        <div><strong>超時過勞相關性：</strong> <span class="text-pink-600 font-bold">${statusText}</span></div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-4 space-y-2 text-xs">
+                        <h4 class="font-bold text-slate-900 uppercase">一、發病前 1 至 6 個月超時工作累積 (長期蓄積疲勞)：</h4>
+                        <ul class="text-slate-600 pl-4 space-y-1">
+                            <li>- 發病前第 1 個月加班：<strong>${state.cardio.overtime.m1} 小時</strong></li>
+                            <li>- 發病前第 2~6 個月月均加班：<strong>${state.cardio.overtime.m26} 小時</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <h4 class="font-bold text-slate-900 uppercase">二、突發與短期重大暴露事項 (發病前異常事件及一週短期)：</h4>
+                        <ul class="text-slate-600 pl-4 space-y-1">
+                            <li>- 24小時異常事件 (精神暴壓、突發身體極重危害、溫差暴動)：${Object.values(state.cardio.events).some(v => v) ? '是 (符合異常刺激促發)' : '無'}</li>
+                            <li>- 1週內短期工作過重 (大排程劇增疲累)：${Object.values(state.cardio.shortTerm).some(v => v) ? '是 (符合短期積勞)' : '無'}</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <h4 class="font-bold text-slate-900 uppercase">三、職業外干擾及代謝遺傳：</h4>
+                        <ul class="text-slate-600 pl-4 space-y-1">
+                            <li>- 遭明確職業外因素（極限運動、中毒、自主藥物）直接促發：${state.cardio.exclusions.other ? '是（非屬職業災害範疇）' : '否'}</li>
+                            <li>- 完全因高血壓糖尿病自然進程惡化（工作無關，貢獻度未過50%）：${state.cardio.exclusions.disease ? '是（非屬職業病範疇）' : '否'}</li>
+                        </ul>
+                    </div>
+
+                    <div class="border-t-2 border-dashed border-slate-200 pt-4 bg-slate-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-slate-900 text-sm">四、鑑定終端決策意見：</h4>
+                        <p class="font-bold text-pink-900 text-xs mt-2 pl-2 border-l-2 border-pink-600">${verdictText}</p>
+                        <p class="text-[10px] text-slate-500 mt-2 leading-relaxed">
+                            [鑑定說明] 本意見書判定係依循「腦心血管疾病過勞超時限界指標」與「突發環境負荷」進行推演。若加班達單月100小時，或均值達80小時，排除個人非法物質濫用自然崩塌進程，則應強烈判定為職業因素所促發。
+                        </p>
+                    </div>
+                </div>
+            `;
+            showModal(reportHtml);
+        }
+
+        // --- PAGE INITIALIZATION ---
+        window.onload = function() {
+            // Setup default interactive values
+            updateMentalOT(45);
+            updateLumbarYears(8);
+            updateLumbarDays(220);
+            updateLumbarWeight(20);
+            updateLumbarTon(2.0);
+            updateCardioOT(1, 45);
+            updateCardioOT(26, 45);
+
+            // Execute first round values
+            calcMentalStress();
+            calcLumbar();
+            calcCardio();
+        }
+    </script>
+</body>
+</html>

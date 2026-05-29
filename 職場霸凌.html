@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年7月新制：職場霸凌（不法侵害）分級防治與處置互動儀表板</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght=300;400;500;700;900&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-violet-800 via-indigo-700 to-indigo-900 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2.5 rounded-xl">
+                    <i data-lucide="scale" class="w-8 h-8 text-white"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-2xl md:text-3xl font-bold tracking-wide">職場霸凌分級防治儀表板</h1>
+                        <span class="bg-rose-500 text-white text-xs font-black px-2.5 py-1 rounded-full animate-pulse border border-rose-400">
+                            2026年7月新法正式版
+                        </span>
+                    </div>
+                    <p class="text-sm text-indigo-100 mt-1">配合 2026 年最新修正《職業安全衛生法》及分級應辦與通報登錄義務</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-rose-500/20 px-4 py-2 rounded-full text-xs md:text-sm border border-rose-500/30">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400 animate-ping"></span>
+                <span class="font-semibold text-rose-200">免限期改善・未辦直接開罰</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        
+        <!-- Warning Banner for 2026 New Law -->
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-2xl mb-8 shadow-sm flex items-start gap-3">
+            <i data-lucide="info" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+            <div class="text-xs md:text-sm text-amber-900 leading-relaxed">
+                <span class="font-bold">【2026 最新分級合規重點】</span> 
+                新法正式對雇主課予明確的分級義務！<strong>10 人以上</strong>即須公開揭示申訴管道；<strong>30 人以上</strong>必須訂定防治懲處規範且「<strong>3 日內成立處理小組</strong>」；<strong>100 人以上</strong>強制要求外聘委員比例（<strong>調查達 1/2 以上</strong>、<strong>申復達 2/3 以上</strong>，單一性別不少於 1/3）。
+                此外，<span class="text-rose-600 font-bold">所有規模企業</span>在接獲申訴後，均須將案件及處理結果登錄至中央主管機關指定網站。
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="bg-white rounded-2xl shadow-sm mb-8 p-2 flex flex-wrap gap-2 border border-slate-200">
+            <button onclick="switchTab('flowchart')" id="btn-flowchart" class="flex-1 min-w-[200px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 bg-indigo-50 text-indigo-700 shadow-sm border border-indigo-200/50">
+                <i data-lucide="git-fork" class="w-4 h-4"></i>
+                2026 新法申訴與處置流程
+            </button>
+            <button onclick="switchTab('table')" id="btn-table" class="flex-1 min-w-[200px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-600 hover:bg-slate-50">
+                <i data-lucide="table-2" class="w-4 h-4"></i>
+                分級防範措施對照表
+            </button>
+            <button onclick="switchTab('checker')" id="btn-checker" class="flex-1 min-w-[200px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-600 hover:bg-slate-50">
+                <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                2026 智慧合規檢測器
+            </button>
+        </div>
+
+        <!-- TAB 1: FLOWCHART SECTION -->
+        <section id="tab-flowchart" class="space-y-8 animate-fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Interactive Flow Chart Area -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                            <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                                <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span>
+                                2026年新制不法侵害處理流程圖
+                            </h2>
+                            <span class="text-xs text-rose-500 font-bold">★ 點擊流程節點檢視 2026 最新處罰與指引</span>
+                        </div>
+                        
+                        <!-- Flow Nodes -->
+                        <div class="space-y-6 relative">
+                            
+                            <!-- Trigger Node -->
+                            <div class="flex justify-center">
+                                <button onclick="selectNode('trigger')" id="node-trigger" class="node-btn w-full md:w-2/3 bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-300 text-indigo-950 p-4 rounded-xl shadow-sm text-center transition-all transform hover:-translate-y-0.5 relative z-10">
+                                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">起點：事件發生</div>
+                                    <p class="font-bold text-base md:text-lg">勞工遭受職場不法侵害（霸凌）</p>
+                                    <p class="text-xs text-indigo-700/80 mt-1">肢體不法、精神虐待（言語侮辱、故意排擠、超額要求、低額要求、侵犯隱私）</p>
+                                </button>
+                            </div>
+
+                            <!-- Arrow Down -->
+                            <div class="flex justify-center my-2">
+                                <i data-lucide="arrow-down" class="w-6 h-6 text-slate-400"></i>
+                            </div>
+
+                            <!-- Branch Divider Box -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
+                                
+                                <!-- Left Branch: Normal Case (Company Internal Response) -->
+                                <div class="space-y-6 relative border-t-2 md:border-t-0 md:border-r border-slate-200/60 pt-6 md:pt-0 md:pr-6">
+                                    <div class="absolute -top-3 left-4 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">路徑 A：加害者為一般同儕或主管</div>
+                                    
+                                    <button onclick="selectNode('internal')" id="node-internal" class="node-btn w-full bg-slate-50 hover:bg-slate-100 border-2 border-slate-300 text-slate-900 p-4 rounded-xl shadow-sm text-center transition-all transform hover:-translate-y-0.5">
+                                        <p class="font-bold text-base">提出不法侵害通報或申訴</p>
+                                        <p class="text-xs text-slate-500 mt-1">向內部管道申訴。<strong>10人以上企業</strong>必須已公開揭示管道</p>
+                                    </button>
+
+                                    <!-- Arrow Down -->
+                                    <div class="flex justify-center">
+                                        <i data-lucide="arrow-down" class="w-5 h-5 text-slate-400"></i>
+                                    </div>
+
+                                    <!-- Employer obligation node -->
+                                    <button onclick="selectNode('employer-remedy')" id="node-employer-remedy" class="node-btn w-full bg-violet-50 hover:bg-violet-100 border-2 border-violet-300 text-violet-950 p-4 rounded-xl shadow-sm text-center transition-all transform hover:-translate-y-0.5">
+                                        <p class="font-bold text-sm md:text-base">雇主啟動調查（30人以上 3 日內）</p>
+                                        <p class="text-xs text-violet-700 mt-1"><strong>30人以上</strong> 3 日內必須成立小組、所有案件皆須登錄中央網站</p>
+                                    </button>
+
+                                    <!-- Branch: Employer fails / unsatisfied -->
+                                    <div class="grid grid-cols-2 gap-2 text-xs">
+                                        <div class="bg-rose-50 text-rose-700 p-2 rounded-lg border border-rose-100 text-center font-semibold">
+                                            企業受理敷衍/未於3日內成組/吃案
+                                        </div>
+                                        <div class="bg-rose-50 text-rose-700 p-2 rounded-lg border border-rose-100 text-center font-semibold">
+                                            申訴人對內部懲處與調查結果不服
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Connection arrow to external -->
+                                    <div class="flex justify-center">
+                                        <div class="flex flex-col items-center">
+                                            <span class="text-[10px] text-rose-600 font-bold mb-1">【2026直接裁罰紅線】</span>
+                                            <i data-lucide="arrow-down" class="w-5 h-5 text-red-500 animate-bounce"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right Branch: Severe Violations (Immediate External/Legal Action) -->
+                                <div class="space-y-6 pt-6 md:pt-0 flex flex-col justify-between">
+                                    <div class="absolute -top-3 left-4 md:left-auto md:right-4 bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">路徑 B：加害者為高階主管、負責人、或雇主</div>
+
+                                    <button onclick="selectNode('special-case')" id="node-special-case" class="node-btn w-full bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 text-rose-950 p-4 rounded-xl shadow-sm text-center transition-all transform hover:-translate-y-0.5 relative">
+                                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-rose-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">2026 外部委員會限制</div>
+                                        <p class="font-bold text-base">中立第三方調查與外聘委員限制</p>
+                                        <p class="text-xs text-rose-800 mt-1"><strong>100人以上</strong>：調查外聘委員達 1/2 以上、申復外聘達 2/3 以上</p>
+                                    </button>
+
+                                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600 space-y-2">
+                                        <p class="font-bold text-slate-700">【2026 登錄與連帶責任】</p>
+                                        <ul class="list-disc pl-4 space-y-1 text-[11px]">
+                                            <li class="text-rose-600 font-bold">所有案件及處理結果必須登錄至中央主管網站</li>
+                                            <li><strong>主管不當勞動</strong>：涉及降薪或惡意逼退，屬違法開除</li>
+                                            <li><strong>民事連帶賠償</strong>：雇主與霸凌行為人共同負擔民法§188賠償責任</li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Arrow Down pointing to External directly -->
+                                    <div class="flex justify-center">
+                                        <i data-lucide="arrow-down" class="w-5 h-5 text-rose-500"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Final Destination: Labor Inspection & Complaint -->
+                            <div class="flex justify-center mt-4">
+                                <button onclick="selectNode('external')" id="node-external" class="node-btn w-full md:w-2/3 bg-rose-600 hover:bg-rose-700 border-2 border-rose-700 text-white p-4 rounded-xl shadow-md text-center transition-all transform hover:-translate-y-0.5 relative">
+                                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-red-950 text-[10px] font-bold px-2.5 py-0.5 rounded-full">外部行政處分（直接開罰）</div>
+                                    <p class="font-bold text-base md:text-lg">向勞檢所申訴【免改善改善、未辦直接罰】</p>
+                                    <p class="text-xs text-rose-100 mt-1">違反職安法 §6-2 預防義務 | 最高處 30 萬元罰鍰並公布負責人姓名</p>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Source Brand -->
+                    <div class="mt-8 pt-4 border-t border-slate-100 flex justify-between items-center text-xs text-slate-400">
+                        <span>新法趨勢：2026起依照員工人數分級施予嚴格責任，通報機制全面電子化、登錄中央主管機關。</span>
+                        <span>勞動部 2026 最新裁罰指引</span>
+                    </div>
+                </div>
+
+                <!-- Detail Panel (Right Sidebar) -->
+                <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 border-b border-slate-800 pb-4 mb-6">
+                            <i data-lucide="info" class="w-5 h-5 text-violet-400"></i>
+                            <h3 class="font-bold text-lg text-slate-100">2026 分級指標詳細解析</h3>
+                        </div>
+
+                        <!-- Dynamic Content Container -->
+                        <div id="node-detail-content" class="space-y-6">
+                            <!-- Default view -->
+                            <div class="text-center py-12 text-slate-400 space-y-4">
+                                <i data-lucide="mouse-pointer-click" class="w-12 h-12 mx-auto text-slate-600 animate-bounce"></i>
+                                <p class="text-sm">請點擊左側流程圖中的任意步驟節點，以檢視其法定義務、新法分級對照及裁罰標準。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Side Note Quick Facts -->
+                    <div class="bg-slate-800 border-l-4 border-rose-500 p-4 rounded-r-xl mt-6 text-xs text-slate-300">
+                        <p class="font-bold text-slate-100 mb-1">【3日成立小組紅線】</p>
+                        <p>30 人以上企業在接獲申訴後，必須在 <span class="text-rose-400 font-bold">3 日內成立處理小組</span>，若超過時限將被視為未採取立即有效之糾正補救，勞檢將直接開罰。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: REGULATORY MATRIX SECTION -->
+        <section id="tab-table" class="hidden space-y-8 animate-fade-in">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <!-- Title & Legend -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-100 pb-6 mb-6">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 class="text-2xl font-bold text-slate-900">
+                                2026最新：職場霸凌（不法侵害）分級防治措施對照表
+                            </h2>
+                            <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full border border-rose-200">2026 正式施行版</span>
+                        </div>
+                        <p class="text-sm text-slate-500 mt-1">配合最新修法，企業規模改為四大區段（未滿 10 人、10-29 人、30-99 人、100 人以上）</p>
+                    </div>
+                    <!-- Legend Indicators -->
+                    <div class="flex flex-wrap gap-3 text-xs">
+                        <div class="flex items-center gap-1.5 bg-green-50 border border-green-200 px-2.5 py-1.5 rounded-lg text-green-700 font-bold">
+                            <span>法定強制應辦 (未落實直接開罰)</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-slate-100 border border-slate-300 px-2.5 py-1.5 rounded-lg text-slate-700 font-medium">
+                            <i data-lucide="info" class="w-4 h-4 text-slate-600"></i>
+                            <span>● 建議參照/得彈性替代</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Container with scrolling on small screens -->
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="min-w-full divide-y divide-slate-200 text-sm">
+                        <thead class="bg-slate-50 text-slate-700">
+                            <tr>
+                                <th scope="col" class="px-6 py-4 text-left font-bold border-r border-slate-200 w-1/3">2026 最新分級法定措施</th>
+                                <th scope="col" class="px-6 py-4 text-center font-bold border-r border-slate-200">未滿 10 人</th>
+                                <th scope="col" class="px-6 py-4 text-center font-bold border-r border-slate-200">10 人 - 29 人</th>
+                                <th scope="col" class="px-6 py-4 text-center font-bold border-r border-slate-200">30 人 - 99 人</th>
+                                <th scope="col" class="px-6 py-4 text-center font-bold bg-indigo-50/50 text-indigo-950">100 人以上</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <!-- Row 0: 案件通報登錄 -->
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="px-6 py-4 font-semibold text-slate-900 border-r border-slate-200 flex flex-col">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                                        <span>接獲申訴後，登錄案件及處理結果至中央主管機關指定網站</span>
+                                    </div>
+                                    <span class="text-[11px] text-rose-500 font-bold ml-4">【所有規模企業必辦】</span>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-green-50/30">
+                                    <div class="inline-flex items-center justify-center bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold border border-green-200">
+                                        強制應辦
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-green-50/30">
+                                    <div class="inline-flex items-center justify-center bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold border border-green-200">
+                                        強制應辦
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-green-50/30">
+                                    <div class="inline-flex items-center justify-center bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold border border-green-200">
+                                        強制應辦
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center bg-green-50/20">
+                                    <div class="inline-flex items-center justify-center bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold border border-green-200">
+                                        強制應辦
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Row 1: 申訴管道及公開揭示 -->
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="px-6 py-4 font-semibold text-slate-900 border-r border-slate-200 flex flex-col">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                                        <span>訂定職場霸凌申訴管道、並在工作場所公開揭示</span>
+                                    </div>
+                                    <span class="text-[11px] text-slate-500 ml-4">（設立投訴信箱、公告專線與專員）</span>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-slate-50">
+                                    <span class="text-slate-400 text-xs">● 彈性辦理</span>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-green-50/30">
+                                    <div class="inline-flex items-center justify-center bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold border border-green-200">
+                                        強制應辦
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-green-50/30">
+                                    <div class="inline-flex items-center justify-center bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold border border-green-200">
+                                        強制應辦
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center bg-green-50/20">
+                                    <div class="inline-flex items-center justify-center bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold border border-green-200">
+                                        強制應辦
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Row 2: 防治措施、申訴及懲處規範 -->
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="px-6 py-4 font-semibold text-slate-900 border-r border-slate-200 flex flex-col">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                                        <span>訂定職場霸凌防治措施、申訴及懲處規範並公開揭示</span>
+                                    </div>
+                                    <span class="text-[11px] text-slate-500 ml-4">（必須具備成文的內部防治措施與處分標準手冊）</span>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-slate-50">
+                                    <span class="text-slate-400 text-xs">● 彈性辦理</span>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-slate-50">
+                                    <span class="text-slate-400 text-xs">● 建議訂定</span>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-green-50/30">
+                                    <div class="inline-flex items-center justify-center bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold border border-green-200">
+                                        強制應辦
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center bg-green-50/20">
+                                    <div class="inline-flex items-center justify-center bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold border border-green-200">
+                                        強制應辦
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Row 3: 3日內成處理小組 -->
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="px-6 py-4 font-semibold text-slate-900 border-r border-slate-200 flex flex-col">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                                        <span>接獲申訴後「 3 日內」成立不法侵害/霸凌處理小組</span>
+                                    </div>
+                                    <span class="text-[11px] text-rose-500 font-bold ml-4">【新法硬性時效限制】</span>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-slate-50">
+                                    <span class="text-slate-400 text-xs">遇案儘速成立</span>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-slate-50">
+                                    <span class="text-slate-400 text-xs">遇案儘速成立</span>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-green-50/30">
+                                    <div class="inline-flex items-center justify-center bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold border border-green-200">
+                                        強制應辦 (3日內)
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center bg-green-50/20">
+                                    <div class="inline-flex items-center justify-center bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold border border-green-200">
+                                        強制應辦 (3日內)
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Row 4: 調查小組外聘及性別限制 -->
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="px-6 py-4 font-semibold text-slate-900 border-r border-slate-200 flex flex-col">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                                        <span>調查小組外聘委員不得少於 1/2，且單一性別不得少於 1/3</span>
+                                    </div>
+                                    <span class="text-[11px] text-slate-500 ml-4">（徹底排除企業內部球員兼裁判之偏見）</span>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-slate-50">
+                                    <span class="text-slate-400 text-xs">無強制</span>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-slate-50">
+                                    <span class="text-slate-400 text-xs">無強制</span>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-slate-50">
+                                    <span class="text-slate-400 text-xs">● 建議引入</span>
+                                </td>
+                                <td class="px-6 py-4 text-center bg-green-50/20">
+                                    <div class="inline-flex flex-col items-center justify-center bg-green-100 text-green-800 px-3 py-1.5 rounded-xl text-xs font-bold border border-green-200">
+                                        <span>強制應辦</span>
+                                        <span class="text-[10px] font-normal mt-0.5 whitespace-nowrap">外聘不少於 1/2、性別不少於 1/3</span>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Row 5: 申復小組外聘及性別限制 -->
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="px-6 py-4 font-semibold text-slate-900 border-r border-slate-200 flex flex-col">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                                        <span>申復（救濟）小組外聘委員達 2/3，且單一性別不得少於 1/3</span>
+                                    </div>
+                                    <span class="text-[11px] text-slate-500 ml-4">（保障勞工不服內部初查結果時，二次申訴之高度公平性）</span>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-slate-50">
+                                    <span class="text-slate-400 text-xs">無強制</span>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-slate-50">
+                                    <span class="text-slate-400 text-xs">無強制</span>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-slate-50">
+                                    <span class="text-slate-400 text-xs">● 建議外聘</span>
+                                </td>
+                                <td class="px-6 py-4 text-center bg-green-50/20">
+                                    <div class="inline-flex flex-col items-center justify-center bg-green-100 text-green-800 px-3 py-1.5 rounded-xl text-xs font-bold border border-green-200">
+                                        <span>強制應辦</span>
+                                        <span class="text-[10px] font-normal mt-0.5 whitespace-nowrap">外聘不少於 2/3、性別不少於 1/3</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Guidance Information Section -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl">
+                        <div class="flex items-center gap-2 text-slate-900 font-bold mb-2">
+                            <span class="bg-rose-100 px-2 py-0.5 rounded text-xs text-rose-800">10人以上</span>
+                            <h3>申訴管道揭示</h3>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            凡公司員工達到 10 人，不論是否發生案件，均須建立「明確的申訴管道」（信箱/專線），並於工作場所最醒目位置「公開揭示」（如公布欄、茶水間或內部員工系統）。
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl">
+                        <div class="flex items-center gap-2 text-slate-900 font-bold mb-2">
+                            <span class="bg-rose-100 px-2 py-0.5 rounded text-xs text-rose-800">30人以上</span>
+                            <h3>防治懲處 + 3日限時</h3>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            除須訂定防治、申訴與懲處規範外，最關鍵的是「<strong>接獲申訴 3 日內必須正式成立不法侵害/霸凌處理小組</strong>」，極度考驗企業 HR 對危機處理的響應敏捷度。
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl">
+                        <div class="flex items-center gap-2 text-slate-900 font-bold mb-2">
+                            <span class="bg-rose-100 px-2 py-0.5 rounded text-xs text-rose-800">100人以上</span>
+                            <h3>嚴格外部化比例</h3>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            大型企業全面防範內部吃案。不法侵害/霸凌的<strong>初次調查小組外聘委員須達 1/2 以上</strong>；若受害者提出二次上訴的<strong>申復小組外聘委員必須達 2/3 以上</strong>，且任何一個委員會之男女性別比例均不得低於 1/3。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: SMART CHECKER SECTION -->
+        <section id="tab-checker" class="hidden space-y-8 animate-fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Input Panel -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                    <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-4">
+                        <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span>
+                        輸入企業 2026 合規狀態
+                    </h2>
+                    
+                    <!-- Question 1: Scale -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-700">1. 貴公司（事業單位）僱用員工人數：</label>
+                        <select id="checker-scale" onchange="runDiagnostics()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
+                            <option value="under10">未滿 10 人 (微型企業)</option>
+                            <option value="10to29">10 人 - 29 人 (小型企業)</option>
+                            <option value="30to99">30 人 - 99 人 (中型企業)</option>
+                            <option value="over100">100 人以上 (完全管制企業)</option>
+                        </select>
+                    </div>
+
+                    <!-- Question 2: Accused Role -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-700">2. 目前是否有受害者提出霸凌/不法侵害申訴？</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="setComplaintStatus(true)" id="btn-comp-yes" class="py-2.5 px-4 rounded-xl text-sm font-semibold border-2 border-indigo-500 bg-indigo-50 text-indigo-700 transition">
+                                有
+                            </button>
+                            <button onclick="setComplaintStatus(false)" id="btn-comp-no" class="py-2.5 px-4 rounded-xl text-sm font-semibold border-2 border-slate-200 hover:border-indigo-200 text-slate-700 transition">
+                                無（平時合規預防）
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 (Conditional): Accused Role details -->
+                    <div id="accused-panel" class="space-y-2 hidden">
+                        <label class="block text-sm font-bold text-slate-700">3. 請問被申訴人（霸凌加害者）的身份是：</label>
+                        <select id="checker-accused" onchange="runDiagnostics()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
+                            <option value="colleague">一般同儕 / 跨部門同仁</option>
+                            <option value="boss">直屬主管 / 部門最高負責人 / 公司負責人</option>
+                            <option value="external">外部第三人 (如：奧客暴力、侵略性民眾、廠商)</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-rose-50 text-rose-900 border border-rose-200 p-4 rounded-xl text-xs space-y-1">
+                        <div class="flex items-center gap-1.5 font-bold mb-1 text-rose-950">
+                            <i data-lucide="shield-alert" class="w-4 h-4 text-rose-600"></i>
+                            <span>2026 法律重要紅線</span>
+                        </div>
+                        <p>一旦接獲不法侵害/霸凌申訴，雇主不可在調查期間強制對申訴人「降薪、惡意轉崗、或強行資遣解雇」。如有此行為，最高可處 <strong>30 萬元</strong>行政罰鍰，並背負民事連帶賠償責任。</p>
+                    </div>
+                </div>
+
+                <!-- Results Output Panel -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span>
+                            2026 新法分級合規與處置評估報告
+                        </h2>
+                        <button onclick="window.print()" class="text-xs flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-semibold transition">
+                            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                            列印合規評估報告
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Diagnostics Container -->
+                    <div id="diagnostics-result" class="space-y-6">
+                        <!-- Default placeholder -->
+                        <div class="text-center py-20 text-slate-400">
+                            <i data-lucide="brain-circuit" class="w-16 h-16 mx-auto mb-4 text-slate-300"></i>
+                            <p>請使用左側輸入條件，系統將自動為您算製 2026 年最新分級合規報告。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 border-t border-slate-200 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500 space-y-2">
+            <p>© 2026 勞資合規數位工具箱．依據中華民國最新《職業安全衛生法》及 2026 年 7 月正式版分級指標編製</p>
+            <p>※本系統所載資料僅供宣導及教育訓練參考。實際個案處置仍應依法規最新修正及地方主管機關之指導辦理。※</p>
+        </div>
+    </footer>
+
+    <!-- JS Logic -->
+    <script>
+        // Initialize Lucide Icons
+        window.onload = function() {
+            lucide.createIcons();
+            selectNode('trigger'); // Default select node on load
+            runDiagnostics();      // Default diagnostic assessment on load
+        }
+
+        // Active State of isComplaintActive
+        let isComplaintActive = false;
+
+        // Tab Switcher
+        function switchTab(tabName) {
+            const tabs = ['flowchart', 'table', 'checker'];
+            tabs.forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                
+                // Reset Button style
+                const btn = document.getElementById(`btn-${t}`);
+                btn.className = "flex-1 min-w-[200px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-600 hover:bg-slate-50";
+            });
+
+            // Show selected
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            
+            // Highlight selected button
+            const activeBtn = document.getElementById(`btn-${tabName}`);
+            activeBtn.className = "flex-1 min-w-[200px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 bg-indigo-50 text-indigo-700 shadow-sm border border-indigo-200/50";
+        }
+
+        // Node definitions for Flowchart detailed view (2026 Updated with strict Manager Today guidelines)
+        const nodeData = {
+            'trigger': {
+                title: '遭受職場不法侵害/霸凌（2026 實質界定）',
+                badge: '2026 新法界定範圍',
+                badgeColor: 'bg-indigo-600',
+                bullets: [
+                    '<strong>排除非理性工作指令</strong>：2026修法後，明文釐清「合理工作管理」與「職場霸凌」之差別，並提供人資與主管明確指引。',
+                    '<strong>霸凌行為類型化（預防指引）</strong>：<br>1. <strong>暴行</strong>：實體推搡、肢體攻擊、限制自由。<br>2. <strong>精神虐待</strong>：包括公開羞辱、持續性譏諷、抹黑造謠、惡意孤立。<br>3. <strong>過度、不合常理的要求</strong>：如強制指派遠超職位專業、健康許可之外的體力及時間負荷項目。<br>4. <strong>指派工作過低</strong>：刻意不給工作，或強迫其執行毫無產出價值之低賤工作以貶益個人自尊。<br>5. <strong>私生活及隱私騷擾</strong>：過度監控非工作時段、強制打聽或傳播個人私德私隱。'
+                ]
+            },
+            'internal': {
+                title: '提出不法侵害通報申訴（內部）',
+                badge: '分級管道與保障',
+                badgeColor: 'bg-emerald-600',
+                bullets: [
+                    '<strong>10人以上企業義務</strong>：必須已在工作場所公開揭示職場霸凌之投訴管道（如信箱、投訴電話與受理專任名冊）。',
+                    '<strong>30人以上企業義務</strong>：除管道外，必須訂定完整的「職場霸凌防治措施、申訴及懲處規範」並在工作場所公開揭示。',
+                    '<strong>案件登錄義務</strong>：申訴不論真偽，只要成案，企業在結案後必須將案件及處理結果登錄至中央主管機關指定網站。'
+                ]
+            },
+            'employer-remedy': {
+                title: '雇主立即有效之糾正、補救與安置',
+                badge: '3日內成立小組與登錄義務',
+                badgeColor: 'bg-violet-600',
+                bullets: [
+                    '<strong>30人以上 3日成立小組紅線</strong>：接獲申訴後，<strong>必須在 3 日內正式成立不法侵害/霸凌處理小組</strong>，拖延即視為違反防護糾正責任，直接開罰。',
+                    '<strong>當事人人身保護（24小時內）</strong>：應視情況對申訴人與加害者實施實體、工作空間隔離與排班分流，且不得損害申訴人之勞動條件。',
+                    '<strong>全部企業登錄義務</strong>：接獲申訴後，<strong>所有企業（不限規模）都必須將案件及處理結果登錄至中央主管機關指定網站</strong>，否則亦將面臨裁罰。'
+                ]
+            },
+            'special-case': {
+                title: '中立第三方調查與外聘委員比例限制',
+                badge: '100人以上企業外部化強制',
+                badgeColor: 'bg-rose-600',
+                bullets: [
+                    '<strong>100人以上企業之硬性外聘比例</strong>：<br>1. <strong>調查小組</strong>：外聘委員比例<strong>不得少於 1/2</strong>。<br>2. <strong>申復（救濟）小組</strong>：外聘委員比例<strong>必須達 2/3 以上</strong>。<br>3. <strong>性別平衡限制</strong>：任何小組（調查/申復）之委員，<strong>任一性別比例均不得低於 1/3</strong>。',
+                    '<strong>權勢霸凌防護（負責人/主管涉案）</strong>：涉案加害者為雇主負責人、高階主管、董事或法代時，全規模企業皆強制引入外部獨立專家/第三方律師中立調查，排除球員兼裁判之偏見。',
+                    '<strong>報復性對待罰則</strong>：若對「要求職務調整、提出申訴之同仁」進行降職、開除等不合理調動，重罰處以 <strong>5 萬至 50 萬元</strong> 行政罰鍰。'
+                ]
+            },
+            'external': {
+                title: '向勞檢所/主管機關申訴（免限期改善，直接開罰）',
+                badge: '2026 外部行政執法',
+                badgeColor: 'bg-red-600',
+                bullets: [
+                    '<strong>取消改善期，一經查獲直接開罰</strong>：2026年起一旦發生霸凌，經勞動局調查屬實，發覺公司未揭示管道（10人以上）、未訂防治規範或未在3日內成立小組（30人以上）、或外聘比例不足（100人以上），<strong>勞檢不給改善期直接處罰</strong>。',
+                    '<strong>最高 30 萬元罰鍰並公布名單</strong>：行政罰鍰調高為 <strong>3 萬至 30 萬元</strong>，並在勞動部官網「違反勞動法令事業單位查詢系統」中公布企業名稱、負責人姓名，直接摧毀雇主品牌。'
+                ]
+            }
+        };
+
+        function selectNode(nodeId) {
+            // Remove active style from all nodes
+            document.querySelectorAll('.node-btn').forEach(el => {
+                el.classList.remove('ring-4', 'ring-indigo-500', 'scale-[1.02]');
+            });
+
+            // Add active style to selected node
+            const activeNode = document.getElementById(`node-${nodeId}`);
+            if (activeNode) {
+                activeNode.classList.add('ring-4', 'ring-indigo-500', 'scale-[1.02]');
+            }
+
+            // Fill Detail Card on the right
+            const data = nodeData[nodeId];
+            if (data) {
+                let bulletsHtml = data.bullets.map(b => `
+                    <li class="flex items-start gap-2 text-slate-300 text-sm leading-relaxed">
+                        <span class="text-rose-400 mt-1.5">•</span>
+                        <span>${b}</span>
+                    </li>
+                `).join('');
+
+                document.getElementById('node-detail-content').innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2">
+                            <span class="${data.badgeColor} text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
+                                ${data.badge}
+                            </span>
+                        </div>
+                        <h4 class="text-xl font-bold text-white tracking-wide">${data.title}</h4>
+                        <ul class="space-y-4 border-t border-slate-800 pt-4">
+                            ${bulletsHtml}
+                        </ul>
+                    </div>
+                `;
+            }
+        }
+
+        // Toggle complaint status questions on TAB 3
+        function setComplaintStatus(status) {
+            isComplaintActive = status;
+            
+            const btnYes = document.getElementById('btn-comp-yes');
+            const btnNo = document.getElementById('btn-comp-no');
+            const accusedPanel = document.getElementById('accused-panel');
+
+            if (status) {
+                btnYes.className = "py-2.5 px-4 rounded-xl text-sm font-semibold border-2 border-indigo-500 bg-indigo-50 text-indigo-700 transition";
+                btnNo.className = "py-2.5 px-4 rounded-xl text-sm font-semibold border-2 border-slate-200 hover:border-indigo-200 text-slate-700 transition";
+                accusedPanel.classList.remove('hidden');
+            } else {
+                btnYes.className = "py-2.5 px-4 rounded-xl text-sm font-semibold border-2 border-slate-200 hover:border-indigo-200 text-slate-700 transition";
+                btnNo.className = "py-2.5 px-4 rounded-xl text-sm font-semibold border-2 border-indigo-500 bg-indigo-50 text-indigo-700 transition";
+                accusedPanel.classList.add('hidden');
+            }
+
+            runDiagnostics();
+        }
+
+        // Run diagnostic wizard logic (Strictly Updated for 2026 分級義務)
+        function runDiagnostics() {
+            const scale = document.getElementById('checker-scale').value;
+            const accused = document.getElementById('checker-accused').value;
+            
+            let scaleLabel = "";
+            let requiredList = [];
+            let processSteps = [];
+            let legalAlerts = [];
+
+            // 1. Establish business scale obligations (2026 Classifications)
+            if (scale === "under10") {
+                scaleLabel = "員工人數：未滿 10 人 (微型企業)";
+                requiredList = [
+                    { name: "【所有規模】案件與調查結果，登錄至中央主管機關指定網站", isMandatory: true, is2026New: true },
+                    { name: "採取立即糾正及適當環境隔離安置措施", isMandatory: true },
+                    { name: "職場不法侵害/霸凌申訴管道並公開揭示", isMandatory: false },
+                    { name: "訂定防治措施、申訴及懲戒規範", isMandatory: false }
+                ];
+            } else if (scale === "10to29") {
+                scaleLabel = "員工人數：10 人 - 29 人 (小型企業)";
+                requiredList = [
+                    { name: "【10人以上】訂定職場霸凌申訴管道、並在工作場所公開揭示", isMandatory: true, is2026New: true },
+                    { name: "【所有規模】案件與調查結果，登錄至中央主管機關指定網站", isMandatory: true, is2026New: true },
+                    { name: "採取立即糾正及適當環境隔離安置措施", isMandatory: true },
+                    { name: "訂定防治措施、申訴及懲罰規範", isMandatory: false }
+                ];
+            } else if (scale === "30to99") {
+                scaleLabel = "員工人數：30 人 - 99 人 (中型企業)";
+                requiredList = [
+                    { name: "【30人以上】訂定「防治措施、申訴及懲戒規範」並在工作場所公開揭示", isMandatory: true, is2026New: true },
+                    { name: "【30人以上】接獲申訴後於「 3 日內」成立處理小組", isMandatory: true, is2026New: true },
+                    { name: "【10人以上】訂定職場霸凌申訴管道、並在工作場所公開揭示", isMandatory: true },
+                    { name: "【所有規模】案件與調查結果，登錄至中央主管機關指定網站", isMandatory: true, is2026New: true }
+                ];
+            } else if (scale === "over100") {
+                scaleLabel = "員工人數：100 人以上 (完全管制企業)";
+                requiredList = [
+                    { name: "【100人以上】調查小組外聘委員不得少於 1/2", isMandatory: true, is2026New: true },
+                    { name: "【100人以上】申復（救濟）小組外聘委員須達 2/3 以上", isMandatory: true, is2026New: true },
+                    { name: "【100人以上】調查及申復小組成員之任一性別比例不得少於 1/3", isMandatory: true, is2026New: true },
+                    { name: "【30人以上】接獲申訴後於「 3 日內」成立處理小組", isMandatory: true },
+                    { name: "【30人以上】訂定「防治措施、申訴及懲戒規範」並在工作場所公開揭示", isMandatory: true },
+                    { name: "【所有規模】案件與調查結果，登錄至中央主管機關指定網站", isMandatory: true }
+                ];
+            }
+
+            // 2. Action steps depending on active complaint and who the accused is (2026 logic)
+            if (!isComplaintActive) {
+                processSteps = [
+                    "<strong>第一步：對照員工人數公開揭示</strong> - 確認公司是否依法公告管道。若人數達 <strong>10 人以上</strong>，必須在公布欄、茶水間或內部網路，公開揭示職場霸凌投訴管道與專門投訴窗口。",
+                    "<strong>第二步：防治與懲處規章修訂</strong> - 若人數達 <strong>30 人以上</strong>，人資必須擬定「不法侵害/職場霸凌防制防範手冊及懲處規章」，詳細載明成案條件、隔離規章與違規罰則，並在工作場所揭示。",
+                    "<strong>第三步：準備危機處理（3日成立小組）</strong> - 針對 30 人以上企業，提前編制預備處理小組名冊。一旦申訴進來，系統必須能做到<strong>「3日內召集成組」</strong>，避免逾期遭罰。"
+                ];
+                legalAlerts = [
+                    "<strong>2026 合規紅線</strong>：勞檢一到場，首要檢查的是「是否依規模公告管道或訂定懲處規範」。如果公司僱用人數已過 30 人卻沒有成文規章，勞檢將<strong>跳過限期改善直接處以 3 萬至 15 萬元行政罰鍰</strong>。"
+                ];
+            } else {
+                if (accused === "colleague" || accused === "external") {
+                    let typeDesc = accused === "external" ? "外部不法侵害 (客戶、病患或廠商)" : "同事";
+                    
+                    let specificGroupRequirement = "";
+                    if (scale === "over100") {
+                        specificGroupRequirement = "。特別提醒：<strong>調查小組的外聘委員比例不得少於 1/2，且男女性別比例均不得低於 1/3</strong>";
+                    } else if (scale === "30to99") {
+                        specificGroupRequirement = "。<strong>注意：必須在 3 日內正式成立小組並啟動</strong>";
+                    }
+
+                    processSteps = [
+                        `<strong>第一步：24小時內實施人身安全防護</strong> - 優先保護勞工。立即將申訴人與加害者(${typeDesc})工作空間隔離（座位調整、分流、工作重配），不應對申訴人做出不利調任。`,
+                        `<strong>第二步：正式成立處理小組${scale === "30to99" || scale === "over100" ? ' (限期 3 日內)' : ''}</strong> - 啟動內部正式調查${specificGroupRequirement}。過程中成員均需簽訂保密協議。`,
+                        "<strong>第三步：安排健康復原關懷</strong> - 安排特約諮商心理師、或特約職醫臨場進行身心評估，並對創傷勞工進行復工或配工調整。",
+                        "<strong>第四步：調查結果中央登錄 (所有規模強制)</strong> - 調查不論是否屬實、懲處為何，<strong>最後皆必須登錄至中央主管機關指定網站</strong>備查。"
+                    ];
+                    legalAlerts = [
+                        "<strong>2026 直接裁罰</strong>：接獲申訴後若無隔離措施、未在期限內調查（30人以上企業逾期3日），勞檢直接開罰 3 萬至 30 萬元。",
+                        "<strong>中央登錄不容吃案</strong>：新法實施後，任何規模的企業接獲正式申訴後，若漏未將案件 and 調查結果登錄至中央指定網站，一旦遭查獲即屬違反通報義務，將被處以行政罰鍰。"
+                    ];
+                } else if (accused === "boss") {
+                    let externalPanelConstraint = "";
+                    if (scale === "over100") {
+                        externalPanelConstraint = "。依法：<strong>初查調查外聘委員須達 1/2 以上，若有上訴申復之申復小組外聘委員須達 2/3 以上，性別比例任一不低於 1/3</strong>。";
+                    }
+
+                    processSteps = [
+                        "<strong>🚨 警報：本案涉嫌高權勢霸凌 (雇主/高階負責人涉案)</strong>",
+                        `<strong>第一步：啟動外部中立調查 (全規模強制)</strong> - 因涉及負責人或直屬最高主管，依法應委託外部具勞工安全、法律或心理專業背景之公正第三方委員召開獨立調查小組${externalPanelConstraint}`,
+                        "<strong>第二步：確保申訴人工作權與保障</strong> - 嚴禁於調查期間將申訴人減薪、扣薪、強迫調往偏遠分部或開除。違者屬於報復性不利益處對待，將面臨 5 萬至 50 萬元行政重罰，並可能涉嫌勞基法違法解雇。",
+                        "<strong>第三步：登錄中央主管網站 (限期結案)</strong> - 案件終結後，不論外部中立委員會調查結果是「不成立」或「成立懲處」，<strong>均必須將完整的案件詳情與處理結果登錄至中央主管機關指定網站</strong>。"
+                    ];
+                    legalAlerts = [
+                        "<strong>外部中立調查不合格罰則</strong>：針對高層權勢霸凌，若雇主拒不外包、執意私下用內部高層搓湯圓結案，主管機關可直接處以 <strong>10 萬至 50 萬元</strong> 重罰。",
+                        "<strong>民事與刑事責任</strong>：高層若有咆哮恐嚇或動手，受害者可直接提起民事侵權賠償（民法§184/§195精神撫慰金）與刑事告訴（公然侮辱罪、恐嚇罪），且公司（雇主）需連帶負擔《民法》第188條之雇用人連帶賠償責任。"
+                    ];
+                }
+            }
+
+            // Generate HTML Output
+            let listHtml = requiredList.map(item => {
+                let badge = "";
+                if (item.is2026New) {
+                    badge = `<span class="bg-rose-100 text-rose-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-0.5 shrink-0 border border-rose-200"><i data-lucide="zap" class="w-3 h-3 text-rose-600"></i> 2026 最新指標</span>`;
+                } else if (item.isMandatory) {
+                    badge = `<span class="bg-indigo-100 text-indigo-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-0.5 shrink-0">法定應辦</span>`;
+                } else {
+                    badge = `<span class="bg-slate-100 text-slate-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-0.5 shrink-0">建議參照</span>`;
+                }
+                return `
+                    <div class="flex items-center justify-between p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                        <span class="text-sm font-semibold text-slate-800 mr-2">${item.name}</span>
+                        ${badge}
+                    </div>
+                `;
+            }).join('');
+
+            let stepsHtml = processSteps.map((step, idx) => `
+                <li class="flex items-start gap-3">
+                    <span class="bg-indigo-600 text-white font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5">${idx+1}</span>
+                    <span class="text-sm text-slate-700 leading-relaxed">${step}</span>
+                </li>
+            `).join('');
+
+            let alertsHtml = legalAlerts.map(alert => `
+                <div class="bg-red-50 text-red-800 border-l-4 border-red-500 p-4 rounded-r-xl text-xs flex items-start gap-2.5">
+                    <i data-lucide="alert-triangle" class="w-5 h-5 text-red-500 shrink-0 mt-0.5"></i>
+                    <p class="leading-relaxed">${alert}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('diagnostics-result').innerHTML = `
+                <div class="space-y-6">
+                    <!-- Base Label Info -->
+                    <div class="bg-slate-900 text-white p-4 rounded-xl flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-rose-400 font-bold tracking-wider uppercase">2026 分級合規對象</span>
+                            <h3 class="font-bold text-lg text-slate-100">${scaleLabel}</h3>
+                        </div>
+                        <span class="bg-white/10 text-white text-xs px-3 py-1.5 rounded-lg border border-white/15">
+                            狀態：${isComplaintActive ? '🚨 案件通報處置中' : '✅ 預防安全期'}
+                        </span>
+                    </div>
+
+                    <!-- Left: Obligations Checklist -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                                <i data-lucide="list-todo" class="w-5 h-5 text-indigo-500"></i>
+                                本級法定合規指標檢核
+                            </h4>
+                            <div class="space-y-2">
+                                ${listHtml}
+                            </div>
+                        </div>
+
+                        <!-- Right: Action Steps -->
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                                <i data-lucide="navigation" class="w-5 h-5 text-indigo-500"></i>
+                                本級新法推薦處置指引
+                            </h4>
+                            <ul class="space-y-4">
+                                ${stepsHtml}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Alerts -->
+                    ${alertsHtml ? `
+                        <div class="pt-4 border-t border-slate-100 space-y-4">
+                            <h4 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                                <i data-lucide="scale" class="w-5 h-5 text-red-500"></i>
+                                2026 最新民刑事、職安法規直接開罰風險提醒
+                            </h4>
+                            ${alertsHtml}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            // Re-create Icons for the dynamically generated HTML
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>

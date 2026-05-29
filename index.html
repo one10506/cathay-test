@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>職場性騷擾防治與申訴流程互動儀表板</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+        .active-tab {
+            border-bottom-color: #f97316;
+            color: #ea580c;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2.5 rounded-xl">
+                    <i data-lucide="shield-alert" class="w-8 h-8 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold tracking-wide">職場性騷擾防治與申訴流程</h1>
+                    <p class="text-sm text-orange-100 mt-1">中華民國最新修法後合規標準指南 (依據性別平等工作法)</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full text-xs md:text-sm border border-white/20">
+                <span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span>
+                <span>最新修法對照版 </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        <div style="margin-top:20px;">
+    <a href="職場霸凌.html" style="display:block; margin:10px; font-size:20px;">
+        👉 職場霸凌防治儀表板</a>
+
+    <a href="職業病.html" style="display:block; margin:10px; font-size:20px;">
+        👉 職業病認定系統</a>
+        </div>
+        
+        <!-- Navigation Tabs -->
+        <div class="bg-white rounded-2xl shadow-sm mb-8 p-2 flex flex-wrap gap-2 border border-slate-200">
+            <button onclick="switchTab('flowchart')" id="btn-flowchart" class="flex-1 min-w-[200px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 bg-orange-50 text-orange-700 shadow-sm border border-orange-200/50">
+                <i data-lucide="git-fork" class="w-4 h-4"></i>
+                職場性騷擾申訴流程概述
+            </button>
+            <button onclick="switchTab('table')" id="btn-table" class="flex-1 min-w-[200px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-600 hover:bg-slate-50">
+                <i data-lucide="table-2" class="w-4 h-4"></i>
+                事業單位防治措施對照表
+            </button>
+            <button onclick="switchTab('checker')" id="btn-checker" class="flex-1 min-w-[200px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-600 hover:bg-slate-50">
+                <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                一鍵智慧合規檢測器
+            </button>
+        </div>
+
+        <!-- TAB 1: FLOWCHART SECTION -->
+        <section id="tab-flowchart" class="space-y-8 animate-fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Interactive Flow Chart Area -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                            <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                                <span class="w-1.5 h-6 bg-orange-500 rounded-full"></span>
+                                互動式申訴管道流程圖
+                            </h2>
+                            <span class="text-xs text-slate-400">點擊流程節點可展開右側法規細節</span>
+                        </div>
+                        
+                        <!-- Flow Nodes -->
+                        <div class="space-y-6 relative">
+                            <!-- Helper guide background lines can be represented visually -->
+                            
+                            <!-- Trigger Node -->
+                            <div class="flex justify-center">
+                                <button onclick="selectNode('trigger')" id="node-trigger" class="node-btn w-full md:w-2/3 bg-orange-50 hover:bg-orange-100 border-2 border-orange-300 text-orange-950 p-4 rounded-xl shadow-sm text-center transition-all transform hover:-translate-y-0.5 relative z-10">
+                                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-orange-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">事件起因</div>
+                                    <p class="font-bold text-base md:text-lg">受僱者或求職者遭受職場性騷擾</p>
+                                    <p class="text-xs text-orange-700/80 mt-1">適用範圍 (§1、§2) | 性騷擾定義、例外適用 (§12)</p>
+                                </button>
+                            </div>
+
+                            <!-- Arrow Down -->
+                            <div class="flex justify-center my-2">
+                                <i data-lucide="arrow-down" class="w-6 h-6 text-slate-400"></i>
+                            </div>
+
+                            <!-- Branch Divider Box -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
+                                
+                                <!-- Left Branch: Normal Case (Company Internal) -->
+                                <div class="space-y-6 relative border-t-2 md:border-t-0 md:border-r border-slate-200/60 pt-6 md:pt-0 md:pr-6">
+                                    <div class="absolute -top-3 left-4 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">路徑 A</div>
+                                    
+                                    <button onclick="selectNode('internal')" id="node-internal" class="node-btn w-full bg-slate-50 hover:bg-slate-100 border-2 border-slate-300 text-slate-900 p-4 rounded-xl shadow-sm text-center transition-all transform hover:-translate-y-0.5">
+                                        <p class="font-bold text-base">向公司提出申訴【內部】</p>
+                                        <p class="text-xs text-slate-500 mt-1">向雇主/公司人事單位提出</p>
+                                    </button>
+
+                                    <!-- Arrow Down -->
+                                    <div class="flex justify-center">
+                                        <i data-lucide="arrow-down" class="w-5 h-5 text-slate-400"></i>
+                                    </div>
+
+                                    <!-- Employer obligation node -->
+                                    <button onclick="selectNode('employer-remedy')" id="node-employer-remedy" class="node-btn w-full bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 text-amber-950 p-4 rounded-xl shadow-sm text-center transition-all transform hover:-translate-y-0.5">
+                                        <p class="font-bold text-sm md:text-base">雇主採取立即有效之糾正及補救措施</p>
+                                        <p class="text-xs text-amber-700 mt-1">性別平等工作法 (§13第2項)</p>
+                                    </button>
+
+                                    <!-- Branch: Employer fails / unsatisfied -->
+                                    <div class="grid grid-cols-2 gap-2 text-xs">
+                                        <div class="bg-red-50 text-red-700 p-2 rounded-lg border border-red-100 text-center">
+                                            雇主未處理
+                                        </div>
+                                        <div class="bg-red-50 text-red-700 p-2 rounded-lg border border-red-100 text-center">
+                                            不服雇主調查 / 懲戒結果
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Connection arrow to external -->
+                                    <div class="flex justify-center">
+                                        <div class="flex flex-col items-center">
+                                            <span class="text-[10px] text-red-500 font-semibold mb-1">雇主未盡防治義務</span>
+                                            <i data-lucide="arrow-down" class="w-5 h-5 text-red-400 animate-bounce"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right Branch: Boss/Employer is Accused (Direct External) -->
+                                <div class="space-y-6 pt-6 md:pt-0 flex flex-col justify-between">
+                                    <div class="absolute -top-3 left-4 md:left-auto md:right-4 bg-purple-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">路徑 B</div>
+
+                                    <button onclick="selectNode('special-case')" id="node-special-case" class="node-btn w-full bg-purple-50 hover:bg-purple-100 border-2 border-purple-300 text-purple-950 p-4 rounded-xl shadow-sm text-center transition-all transform hover:-translate-y-0.5">
+                                        <div class="bg-purple-200 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded-full inline-block mb-1">特殊情形</div>
+                                        <p class="font-bold text-base">被申訴人屬最高負責人/雇用人</p>
+                                        <p class="text-xs text-purple-700 mt-1">直接跳過內部申訴，保護受害者</p>
+                                    </button>
+
+                                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600 space-y-2">
+                                        <p class="font-bold text-slate-700">【併行處置與罰則】</p>
+                                        <ul class="list-disc pl-4 space-y-1">
+                                            <li>行為人損害賠償 (§27 第5、6項)</li>
+                                            <li>最高負責人/雇用人行政罰 (§38-2 第1項)</li>
+                                            <li>調查期間調整職務或工作型態 (§32-2 第5項)</li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Arrow Down pointing to External directly -->
+                                    <div class="flex justify-center">
+                                        <i data-lucide="arrow-down" class="w-5 h-5 text-purple-400"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Final Destination: External Local Government Complaint -->
+                            <div class="flex justify-center mt-4">
+                                <button onclick="selectNode('external')" id="node-external" class="node-btn w-full md:w-2/3 bg-red-600 hover:bg-red-700 border-2 border-red-700 text-white p-4 rounded-xl shadow-md text-center transition-all transform hover:-translate-y-0.5 relative">
+                                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-red-950 text-[10px] font-bold px-2.5 py-0.5 rounded-full">最終行政救濟</div>
+                                    <p class="font-bold text-base md:text-lg">向地方主管機關申訴【外部】</p>
+                                    <p class="text-xs text-red-100 mt-1">外部申訴機制 (§32-1) | 地方政府調查程序 (§32-2) | 救濟程序 (§34)</p>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Source Brand -->
+                    <div class="mt-8 pt-4 border-t border-slate-100 flex justify-between items-center text-xs text-slate-400">
+                        <span>修法重點：強化外部介入申訴管道，阻絕吃案可能。</span>
+                        <span>勞動部 宣導指引</span>
+                    </div>
+                </div>
+
+                <!-- Detail Panel (Right Sidebar) -->
+                <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 border-b border-slate-800 pb-4 mb-6">
+                            <i data-lucide="info" class="w-5 h-5 text-amber-400"></i>
+                            <h3 class="font-bold text-lg text-slate-100">節點法規詳細解析</h3>
+                        </div>
+
+                        <!-- Dynamic Content Container -->
+                        <div id="node-detail-content" class="space-y-6">
+                            <!-- Default view -->
+                            <div class="text-center py-12 text-slate-400 space-y-4">
+                                <i data-lucide="mouse-pointer-click" class="w-12 h-12 mx-auto text-slate-600 animate-bounce"></i>
+                                <p class="text-sm">請點擊左側流程圖中的任意步驟節點，以檢視該階段的法定義務、罰則細節及配套條文。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Side Note Quick Facts -->
+                    <div class="bg-slate-800 border-l-4 border-amber-500 p-4 rounded-r-xl mt-6 text-xs text-slate-300">
+                        <p class="font-bold text-slate-100 mb-1">【罰鍰速記】</p>
+                        <p>若被申訴人為「最高負責人」，經地方政府調查屬實，處行為人新臺幣 <span class="text-amber-400 font-bold">1 萬至 100 萬元</span> 罰鍰；雇主未盡防治義務則可罰 <span class="text-amber-400 font-bold">2 萬至 100 萬元</span>。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: REGULATORY MATRIX SECTION -->
+        <section id="tab-table" class="hidden space-y-8 animate-fade-in">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <!-- Title & Legend -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-100 pb-6 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-1.5 h-6 bg-orange-500 rounded-full"></span>
+                            職場性騷擾防治措施對照表
+                        </h2>
+                        <p class="text-sm text-slate-500 mt-1">根據公司「僱用勞工人數（規模）」決定法定應辦之硬性與彈性事項</p>
+                    </div>
+                    <!-- Legend Indicators -->
+                    <div class="flex flex-wrap gap-3 text-xs">
+                        <div class="flex items-center gap-1.5 bg-green-50 border border-green-200 px-2.5 py-1.5 rounded-lg text-green-700 font-medium">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                            <span>✔ 表示法定應辦事項</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-blue-50 border border-blue-200 px-2.5 py-1.5 rounded-lg text-blue-700 font-medium">
+                            <i data-lucide="info" class="w-4 h-4 text-blue-600"></i>
+                            <span>● 表示得參照辦理</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-2.5 py-1.5 rounded-lg text-amber-700 font-medium">
+                            <i data-lucide="star" class="w-4 h-4 text-amber-600"></i>
+                            <span>★ 得由勞資代表共同組成</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Container with scrolling on small screens -->
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="min-w-full divide-y divide-slate-200 text-sm">
+                        <thead class="bg-slate-50 text-slate-700">
+                            <tr>
+                                <th scope="col" class="px-6 py-4 text-left font-bold border-r border-slate-200 w-1/3">法定應辦事項</th>
+                                <th scope="col" class="px-6 py-4 text-center font-bold border-r border-slate-200 bg-slate-100/50">未達 10 人</th>
+                                <th scope="col" class="px-6 py-4 text-center font-bold border-r border-slate-200">10 人 - 29 人</th>
+                                <th scope="col" class="px-6 py-4 text-center font-bold border-r border-slate-200">30 人 - 99 人</th>
+                                <th scope="col" class="px-6 py-4 text-center font-bold bg-orange-50/50 text-orange-950">100 人以上</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <!-- Row 1: 申訴管道 -->
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="px-6 py-4 font-semibold text-slate-900 border-r border-slate-200 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                                    申訴管道
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-slate-100/30">
+                                    <div class="inline-flex items-center gap-1 bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="info" class="w-3.5 h-3.5"></i> ●
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200">
+                                    <div class="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i> ✔
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200">
+                                    <div class="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i> ✔
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center bg-orange-50/20">
+                                    <div class="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i> ✔
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Row 2: 防治措施、申訴及懲戒規範 -->
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="px-6 py-4 font-semibold text-slate-900 border-r border-slate-200 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                                    防治措施、申訴及懲戒規範
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-slate-100/30">
+                                    <div class="inline-flex items-center gap-1 bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="info" class="w-3.5 h-3.5"></i> ●
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200">
+                                    <div class="inline-flex items-center gap-1 bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="info" class="w-3.5 h-3.5"></i> ●
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200">
+                                    <div class="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i> ✔
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center bg-orange-50/20">
+                                    <div class="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i> ✔
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Row 3: 採取有效適當措施 -->
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="px-6 py-4 font-semibold text-slate-900 border-r border-slate-200 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                                    採取有效適當措施
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-slate-100/30">
+                                    <div class="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i> ✔
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200">
+                                    <div class="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i> ✔
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200">
+                                    <div class="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i> ✔
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center bg-orange-50/20">
+                                    <div class="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i> ✔
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Row 4: 設置申訴處理單位 -->
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="px-6 py-4 font-semibold text-slate-900 border-r border-slate-200 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                                    設置申訴處理單位
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-slate-100/30">
+                                    <div class="inline-flex items-center gap-1 bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="star" class="w-3.5 h-3.5"></i> ★
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200">
+                                    <div class="inline-flex items-center gap-1 bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="star" class="w-3.5 h-3.5"></i> ★
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200">
+                                    <div class="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i> ✔
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center bg-orange-50/20">
+                                    <div class="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i> ✔
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Row 5: 組成調查小組 -->
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="px-6 py-4 font-semibold text-slate-900 border-r border-slate-200 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                                    組成調查小組
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-slate-100/30">
+                                    <div class="inline-flex items-center gap-1 bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="star" class="w-3.5 h-3.5"></i> ★
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200">
+                                    <div class="inline-flex items-center gap-1 bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="star" class="w-3.5 h-3.5"></i> ★
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200">
+                                    <div class="inline-flex items-center gap-1 bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="star" class="w-3.5 h-3.5"></i> ★
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center bg-orange-50/20">
+                                    <div class="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i> ✔
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Row 6: 組成申訴審議小組 -->
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="px-6 py-4 font-semibold text-slate-900 border-r border-slate-200 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                                    組成申訴審議小組
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200 bg-slate-100/30">
+                                    <div class="inline-flex items-center gap-1 bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="info" class="w-3.5 h-3.5"></i> ●
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200">
+                                    <div class="inline-flex items-center gap-1 bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="info" class="w-3.5 h-3.5"></i> ●
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center border-r border-slate-200">
+                                    <div class="inline-flex items-center gap-1 bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="star" class="w-3.5 h-3.5"></i> ★
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center bg-orange-50/20">
+                                    <div class="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i> ✔
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Guidance Information Section -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl">
+                        <div class="flex items-center gap-2 text-slate-900 font-bold mb-2">
+                            <span class="bg-slate-200 px-2 py-0.5 rounded text-xs">應辦重點 1</span>
+                            <h3>防治規範之訂定</h3>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            僱用勞工達 <span class="font-bold text-orange-600">30 人以上</span> 的事業單位，必須訂定「職場性騷擾防治措施、申訴及懲戒規範」，並在工作場所公開揭示。
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl">
+                        <div class="flex items-center gap-2 text-slate-900 font-bold mb-2">
+                            <span class="bg-slate-200 px-2 py-0.5 rounded text-xs">應辦重點 2</span>
+                            <h3>獨立調查機制</h3>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            針對 <span class="font-bold text-orange-600">100 人以上</span> 之企業，當收到申訴時，必須成立法定申訴審議與調查小組（成員比例須注意性別平衡，且調查成員之專業與中立性有明文要求）。
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl">
+                        <div class="flex items-center gap-2 text-slate-900 font-bold mb-2">
+                            <span class="bg-slate-200 px-2 py-0.5 rounded text-xs">提醒</span>
+                            <h3>不限規模的責任</h3>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            無論公司規模再小（即使是 <span class="font-bold text-orange-600">未達 10 人</span> 的微型企業），只要知悉性騷擾事件，均有「採取立即有效之糾正及補救措施」之法定責任，否則仍會面臨裁罰。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: SMART CHECKER SECTION -->
+        <section id="tab-checker" class="hidden space-y-8 animate-fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Input Panel -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                    <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-4">
+                        <span class="w-1.5 h-6 bg-orange-500 rounded-full"></span>
+                        輸入企業基礎狀態
+                    </h2>
+                    
+                    <!-- Question 1: Scale -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-700">1. 貴公司（事業單位）僱用員工人數：</label>
+                        <select id="checker-scale" onchange="runDiagnostics()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 font-medium">
+                            <option value="under10">未達 10 人</option>
+                            <option value="10to29">10 人 - 29 人</option>
+                            <option value="30to99">30 人 - 99 人</option>
+                            <option value="over100">100 人以上</option>
+                        </select>
+                    </div>
+
+                    <!-- Question 2: Accused Role -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-700">2. 目前是否有受害者提出性騷擾申訴？</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="setComplaintStatus(true)" id="btn-comp-yes" class="py-2.5 px-4 rounded-xl text-sm font-semibold border-2 border-slate-200 hover:border-orange-200 text-slate-700 transition">
+                                有
+                            </button>
+                            <button onclick="setComplaintStatus(false)" id="btn-comp-no" class="py-2.5 px-4 rounded-xl text-sm font-semibold border-2 border-orange-500 bg-orange-50 text-orange-700 transition">
+                                無（平時預防）
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 (Conditional): Accused Role details -->
+                    <div id="accused-panel" class="space-y-2 hidden">
+                        <label class="block text-sm font-bold text-slate-700">3. 請問被申訴人（加害者）的身份是：</label>
+                        <select id="checker-accused" onchange="runDiagnostics()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 font-medium">
+                            <option value="employee">一般受僱者 / 同事 / 外部第三人</option>
+                            <option value="boss">最高負責人 / 雇主 / 雇主家屬</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-amber-50 text-amber-800 border border-amber-200 p-4 rounded-xl text-xs space-y-1">
+                        <div class="flex items-center gap-1.5 font-bold mb-1 text-amber-900">
+                            <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                            <span>人資與管理者注意</span>
+                        </div>
+                        <p>一旦知悉性騷擾之情事，不論被害人是否正式提出申訴，雇主皆須立即啟動「糾正及補救措施」，否則即屬違反《性別平等工作法》第13條第2項。</p>
+                    </div>
+                </div>
+
+                <!-- Results Output Panel -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-1.5 h-6 bg-orange-500 rounded-full"></span>
+                            合規與處置診斷報告
+                        </h2>
+                        <button onclick="window.print()" class="text-xs flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-semibold transition">
+                            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                            列印報告
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Diagnostics Container -->
+                    <div id="diagnostics-result" class="space-y-6">
+                        <!-- Default placeholder -->
+                        <div class="text-center py-20 text-slate-400">
+                            <i data-lucide="brain-circuit" class="w-16 h-16 mx-auto mb-4 text-slate-300"></i>
+                            <p>請使用左側輸入條件，系統將自動為您算製即時的診斷報告。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 border-t border-slate-200 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500 space-y-2">
+            <p>© 2026 勞資合規數位工具箱．依據中華民國最新性別平等工作法修法規範編製</p>
+            <p>※本系統所載資料僅供宣導及教育訓練參考。實際個案處置仍應依法規最新修正及地方主管機關之指導辦理。※</p>
+        </div>
+    </footer>
+
+    <!-- JS Logic -->
+    <script>
+        // Initialize Lucide Icons
+        window.onload = function() {
+            lucide.createIcons();
+            selectNode('trigger'); // Default select node on load
+            runDiagnostics();      // Default diagnostic assessment on load
+        }
+
+        // Active State of isComplaintActive
+        let isComplaintActive = false;
+
+        // Tab Switcher
+        function switchTab(tabName) {
+            const tabs = ['flowchart', 'table', 'checker'];
+            tabs.forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                
+                // Reset Button style
+                const btn = document.getElementById(`btn-${t}`);
+                btn.className = "flex-1 min-w-[200px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-600 hover:bg-slate-50";
+            });
+
+            // Show selected
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            
+            // Highlight selected button
+            const activeBtn = document.getElementById(`btn-${tabName}`);
+            activeBtn.className = "flex-1 min-w-[200px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 bg-orange-50 text-orange-700 shadow-sm border border-orange-200/50";
+        }
+
+        // Node definitions for Flowchart detailed view
+        const nodeData = {
+            'trigger': {
+                title: '遭受職場性騷擾（起點）',
+                badge: '法律依據與定義',
+                badgeColor: 'bg-orange-600',
+                bullets: [
+                    '<strong>適用對象（§1、§2）</strong>：凡受僱者、派遣勞工、技術生及求職者均在保護傘內。',
+                    '<strong>職場性騷擾定義（§12）</strong>：指受僱者於執行職務時，任何人以性要求、具有性意味或性別歧視之言詞或行為，對其造成敵意性工作環境，或作為其雇用、升遷、降職之交換條件。',
+                    '<strong>例外適用（§12）</strong>：包含下班時間遭受同一雇主、同事或客戶之持續性騷擾，亦納入保障範疇。'
+                ]
+            },
+            'internal': {
+                title: '向公司提出申訴（內部管道）',
+                badge: '企業應對之始',
+                badgeColor: 'bg-emerald-600',
+                bullets: [
+                    '<strong>受理窗口與程序</strong>：公司必須設有明確之申訴專線/信箱，並保障申訴人隱私。',
+                    '<strong>不可吃案義務</strong>：不論情節輕重、申訴方式，只要雇主「知悉」就必須處理，不得私下勸申訴人和解或不予理會。',
+                    '<strong>當事人關係保護</strong>：調查過程應採取保密、客觀、公正，並避免申訴人受到二次傷害或報復。'
+                ]
+            },
+            'employer-remedy': {
+                title: '雇主立即有效之糾正及補救措施',
+                badge: '性別工作平等法第13條第2項',
+                badgeColor: 'bg-amber-600',
+                bullets: [
+                    '<strong>立即糾正義務</strong>：應在知悉第一時間防止性騷擾情形持續（如調整工作崗位、隔離），避免傷害擴大。',
+                    '<strong>補救措施</strong>：提供心理諮商、醫療協助等資源。',
+                    '<strong>強化防治義務（§13）</strong>：若為 30 人以上公司，必須依法建置並公開「性騷擾防治規範」。',
+                    '<strong>被申訴人處置（§13-1）</strong>：若調查屬實，雇主應視情節輕重，對行為人進行申誡、記過、調職甚至免職等懲戒。'
+                ]
+            },
+            'special-case': {
+                title: '加害者屬最高負責人/雇用人',
+                badge: '修法防吃案機制',
+                badgeColor: 'bg-purple-600',
+                bullets: [
+                    '<strong>直通外部管道</strong>：為防範內部權力壓制，法規明定若加害者是公司老闆/最高負責人，被害人可直接跳過內部向「地方政府（外部）」申訴。',
+                    '<strong>行為人損害賠償（§27第5、6項）</strong>：最高負責人若屬實，被害人可請求懲罰性損害賠償（1至3倍）。',
+                    '<strong>最高負責人處行政罰（§38-2第1項）</strong>：經主管機關調查屬實，處 <strong>1 萬至 100 萬元</strong> 行政罰鍰。',
+                    '<strong>職務調整權利（§32-2第5項）</strong>：調查期間，申訴人有權要求調整職務或工作型態，雇主不得拒絕或對其做出不利處置。'
+                ]
+            },
+            'external': {
+                title: '向地方主管機關提出申訴（外部管道）',
+                badge: '政府強制介入',
+                badgeColor: 'bg-red-600',
+                bullets: [
+                    '<strong>適用時機（§32-1第1項）</strong>：<br>1. 被申訴人為最高負責人時。<br>2. 雇主接到內部申訴後「逾期未處理」或「不予處理」時。<br>3. 申訴人不服雇主最終調查或懲戒結果。',
+                    '<strong>政府調查程序（§32-2）</strong>：由地方勞動局/社會局之性別平等工作會獨立組成調查小組介入調查。',
+                    '<strong>不服申訴管道及救濟程序（§34第1項）</strong>：對地方政府之處置不服，得於收到處分書後依法提起訴願。'
+                ]
+            }
+        };
+
+        function selectNode(nodeId) {
+            // Remove active style from all nodes
+            document.querySelectorAll('.node-btn').forEach(el => {
+                el.classList.remove('ring-4', 'ring-orange-500', 'scale-[1.02]');
+            });
+
+            // Add active style to selected node
+            const activeNode = document.getElementById(`node-${nodeId}`);
+            if (activeNode) {
+                activeNode.classList.add('ring-4', 'ring-orange-500', 'scale-[1.02]');
+            }
+
+            // Fill Detail Card on the right
+            const data = nodeData[nodeId];
+            if (data) {
+                let bulletsHtml = data.bullets.map(b => `
+                    <li class="flex items-start gap-2 text-slate-300 text-sm leading-relaxed">
+                        <span class="text-amber-400 mt-1.5">•</span>
+                        <span>${b}</span>
+                    </li>
+                `).join('');
+
+                document.getElementById('node-detail-content').innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2">
+                            <span class="${data.badgeColor} text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
+                                ${data.badge}
+                            </span>
+                        </div>
+                        <h4 class="text-xl font-bold text-white tracking-wide">${data.title}</h4>
+                        <ul class="space-y-4 border-t border-slate-800 pt-4">
+                            ${bulletsHtml}
+                        </ul>
+                    </div>
+                `;
+            }
+        }
+
+        // Toggle complaint status questions on TAB 3
+        function setComplaintStatus(status) {
+            isComplaintActive = status;
+            
+            const btnYes = document.getElementById('btn-comp-yes');
+            const btnNo = document.getElementById('btn-comp-no');
+            const accusedPanel = document.getElementById('accused-panel');
+
+            if (status) {
+                btnYes.className = "py-2.5 px-4 rounded-xl text-sm font-semibold border-2 border-orange-500 bg-orange-50 text-orange-700 transition";
+                btnNo.className = "py-2.5 px-4 rounded-xl text-sm font-semibold border-2 border-slate-200 hover:border-orange-200 text-slate-700 transition";
+                accusedPanel.classList.remove('hidden');
+            } else {
+                btnYes.className = "py-2.5 px-4 rounded-xl text-sm font-semibold border-2 border-slate-200 hover:border-orange-200 text-slate-700 transition";
+                btnNo.className = "py-2.5 px-4 rounded-xl text-sm font-semibold border-2 border-orange-500 bg-orange-50 text-orange-700 transition";
+                accusedPanel.classList.add('hidden');
+            }
+
+            runDiagnostics();
+        }
+
+        // Run diagnostic wizard logic
+        function runDiagnostics() {
+            const scale = document.getElementById('checker-scale').value;
+            const accused = document.getElementById('checker-accused').value;
+            
+            let scaleLabel = "";
+            let requiredList = [];
+            let processSteps = [];
+            let legalAlerts = [];
+
+            // 1. Establish business scale obligations based on Image 2
+            if (scale === "under10") {
+                scaleLabel = "員工人數：未達 10 人 (微型企業)";
+                requiredList = [
+                    { name: "採取有效適當措施 (知悉時必辦)", isMandatory: true },
+                    { name: "設置申訴管道 (如投訴信箱)", isMandatory: false },
+                    { name: "訂定防治措施、申訴及懲戒規範", isMandatory: false },
+                    { name: "設置申訴處理單位/調查小組 (若發生事件)", isMandatory: false, isJoint: true },
+                    { name: "組成申訴審議小組", isMandatory: false }
+                ];
+            } else if (scale === "10to29") {
+                scaleLabel = "員工人數：10 人 - 29 人 (小型企業)";
+                requiredList = [
+                    { name: "設置申訴管道 (如專用電話/信箱)", isMandatory: true },
+                    { name: "採取有效適當措施 (知悉時必辦)", isMandatory: true },
+                    { name: "訂定防治措施、申訴及懲戒規範", isMandatory: false },
+                    { name: "設置申訴處理單位 / 調查小組", isMandatory: false, isJoint: true },
+                    { name: "組成申訴審議小組", isMandatory: false }
+                ];
+            } else if (scale === "30to99") {
+                scaleLabel = "員工人數：30 人 - 99 人 (中型企業)";
+                requiredList = [
+                    { name: "設置申訴管道 (專用窗口/公告)", isMandatory: true },
+                    { name: "訂定並公開「防治措施、申訴及懲戒規範」", isMandatory: true },
+                    { name: "採取有效適當措施 (知悉時必辦)", isMandatory: true },
+                    { name: "設置申訴處理單位", isMandatory: true },
+                    { name: "組成調查小組 (若發生事件)", isMandatory: false, isJoint: true },
+                    { name: "組成申訴審議小組 (若發生事件)", isMandatory: false, isJoint: true }
+                ];
+            } else if (scale === "over100") {
+                scaleLabel = "員工人數：100 人以上 (大中型企業)";
+                requiredList = [
+                    { name: "設置申訴管道 (專責單位與窗口)", isMandatory: true },
+                    { name: "訂定並公開「防治措施、申訴及懲戒規範」", isMandatory: true },
+                    { name: "採取有效適當措施 (主動積極防治與事後補救)", isMandatory: true },
+                    { name: "設置專任申訴處理單位", isMandatory: true },
+                    { name: "組成獨立調查小組", isMandatory: true },
+                    { name: "組成申訴審議小組", isMandatory: true }
+                ];
+            }
+
+            // 2. Action steps depending on active complaint and who the accused is (Image 1 logic)
+            if (!isComplaintActive) {
+                processSteps = [
+                    "<strong>第一步：建置硬體與機制</strong> - 根據您公司的規模，確認是否已建置對應的「申訴管道」與「防治規範」並在公布欄或內部網路揭示。",
+                    "<strong>第二步：定期教育訓練</strong> - 建議人資對全體主管及員工實施「職場防範性騷擾」之宣導與法規訓練，留存出席與宣導紀錄以備查。",
+                    "<strong>第三步：暢通回報窗口</strong> - 指定專責人員（如HR部門、工會代表或主管）為申訴聯絡人，並定期檢查投訴管道是否暢通。"
+                ];
+                legalAlerts = [
+                    "<strong>提醒</strong>：本階段為「預防期」。若未來突然知悉有性騷擾傳言，即便當事人未正式提出書面申訴，雇主亦有主動關懷並啟動「立即有效之糾正及補救措施」之義務，切莫拖延。"
+                ];
+            } else {
+                if (accused === "employee") {
+                    processSteps = [
+                        "<strong>第一步：保護當事人 (安全第一)</strong> - 立即安排雙方工作區域隔離或調整工作型態（須在不降低申訴人劳動條件的前提下進行）。",
+                        "<strong>第二步：內部調查啟動</strong> - 依據防治規範成立內部調查小組。調查小組成員須公正中立，且單一性別比例不得少於三分之一。",
+                        "<strong>第三步：做出懲戒並進行事後補救</strong> - 經調查屬實，應對行為人依「懲戒規範」做出處置（如降職、記過、解僱）；並對被害人進行心理諮商等資源協助。",
+                        "<strong>【注意外部分流】</strong> - 若被害人對公司之「處理結果不服」或「公司未在法定期限內處理」，被害人將有權直接向「地方政府（外部）」提起申訴。屆時公司若被認定「未盡防治義務」，將面臨行政罰鍰。"
+                    ];
+                    legalAlerts = [
+                        "<strong>罰則警告</strong>：若雇主未採取立即有效糾正及補救措施，依法處 <strong>2 萬至 100 萬元</strong> 罰鍰。"
+                    ];
+                } else if (accused === "boss") {
+                    processSteps = [
+                        "<strong>🚨 警報：本案適用「最嚴格防吃案程序」</strong>",
+                        "<strong>第一步：通報外部地方政府主管機關</strong> - 由於加害者為公司最高負責人或雇主，內部調查恐失衡，申訴人依法得<strong>直接向地方政府（外部）</strong>提出申訴，公司應全力配合政府性平會調查。",
+                        "<strong>第二步：調查期間保障</strong> - 依《性別平等工作法》§32-2第5項，申訴人得在調查期間要求調整職務或工作型態，雇主不得拒絕，亦不得以此進行不利處分。",
+                        "<strong>第三步：配合裁罰與損害賠償</strong> - 若地方政府調查屬實，最高負責人除了會直接遭到行政裁罰，被害人更可提出最高 <strong>3 倍</strong> 懲罰性賠償之訴訟。"
+                    ];
+                    legalAlerts = [
+                        "<strong>罰則警告 1</strong>：雇主（行為人）處 <strong>1 萬至 100 萬元</strong> 罰鍰。",
+                        "<strong>罰則警告 2</strong>：若公司對「要求調整職務之申訴人」進行降薪、開除等報復性懲戒，最高可處 <strong>2 萬至 30 萬元</strong> 罰鍰並得連續處罰。"
+                    ];
+                }
+            }
+
+            // Generate HTML Output
+            let listHtml = requiredList.map(item => {
+                let badge = "";
+                if (item.isMandatory) {
+                    badge = `<span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-0.5"><i data-lucide="check" class="w-3 h-3"></i> 法定應辦</span>`;
+                } else if (item.isJoint) {
+                    badge = `<span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-0.5"><i data-lucide="star" class="w-3 h-3"></i> 得與勞工代表組成</span>`;
+                } else {
+                    badge = `<span class="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-0.5"><i data-lucide="info" class="w-3 h-3"></i> 得參照辦理</span>`;
+                }
+                return `
+                    <div class="flex items-center justify-between p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                        <span class="text-sm font-semibold text-slate-800">${item.name}</span>
+                        ${badge}
+                    </div>
+                `;
+            }).join('');
+
+            let stepsHtml = processSteps.map((step, idx) => `
+                <li class="flex items-start gap-3">
+                    <span class="bg-orange-500 text-white font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5">${idx+1}</span>
+                    <span class="text-sm text-slate-700 leading-relaxed">${step}</span>
+                </li>
+            `).join('');
+
+            let alertsHtml = legalAlerts.map(alert => `
+                <div class="bg-red-50 text-red-800 border-l-4 border-red-500 p-4 rounded-r-xl text-xs flex items-start gap-2.5">
+                    <i data-lucide="alert-triangle" class="w-5 h-5 text-red-500 shrink-0 mt-0.5"></i>
+                    <p class="leading-relaxed">${alert}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('diagnostics-result').innerHTML = `
+                <div class="space-y-6">
+                    <!-- Base Label Info -->
+                    <div class="bg-slate-900 text-white p-4 rounded-xl flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-orange-400 font-bold tracking-wider uppercase">當前診斷對象</span>
+                            <h3 class="font-bold text-lg text-slate-100">${scaleLabel}</h3>
+                        </div>
+                        <span class="bg-white/10 text-white text-xs px-3 py-1.5 rounded-lg border border-white/15">
+                            狀態：${isComplaintActive ? '🚨 案件處置中' : '✅ 預防安全期'}
+                        </span>
+                    </div>
+
+                    <!-- Left: Obligations Checklist -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                                <i data-lucide="list-todo" class="w-5 h-5 text-orange-500"></i>
+                                企業法定必備措施檢視
+                            </h4>
+                            <div class="space-y-2">
+                                ${listHtml}
+                            </div>
+                        </div>
+
+                        <!-- Right: Action Steps -->
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                                <i data-lucide="navigation" class="w-5 h-5 text-orange-500"></i>
+                                推薦處置步驟指南
+                            </h4>
+                            <ul class="space-y-4">
+                                ${stepsHtml}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Alerts -->
+                    ${alertsHtml ? `
+                        <div class="pt-4 border-t border-slate-100 space-y-4">
+                            <h4 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                                <i data-lucide="skull" class="w-5 h-5 text-red-500"></i>
+                                法律合規紅線與處罰提醒
+                            </h4>
+                            ${alertsHtml}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            // Re-create Icons for the dynamically generated HTML
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
